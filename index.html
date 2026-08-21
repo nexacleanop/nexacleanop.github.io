@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07162f">
   <meta name="description" content="NexaClean keeps your Android device lighter, calmer, and easier to manage.">
-  <link rel="icon" type="image/png" href="app/src/main/ic_launcher-playstore.png">
   <link rel="stylesheet" href="site.css">
   <title>NexaClean · A clearer way to care for your phone</title>
 </head>
@@ -13,7 +12,7 @@
   <div class="site-shell">
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="NexaClean home">
-        <img class="brand-mark" src="app/src/main/ic_launcher-playstore.png" alt="">
+        <span class="brand-mark" aria-hidden="true">✦</span>
         <span class="brand-name">Nexa<span>Clean</span></span>
       </a>
       <nav class="nav" aria-label="Main navigation">
@@ -37,7 +36,11 @@
         </div>
         <div class="hero-art" aria-label="NexaClean app illustration">
           <div class="hero-orb"></div>
-          <img class="hero-icon" src="app/src/main/ic_launcher-playstore.png" alt="NexaClean robot mascot holding a cleaning brush">
+          <div class="hero-icon" role="img" aria-label="NexaClean robot mascot holding a cleaning brush">
+            <span class="mascot-brush" aria-hidden="true"></span>
+            <span class="mascot-face" aria-hidden="true"></span>
+            <span class="mascot-check" aria-hidden="true">✓</span>
+          </div>
           <div class="hero-note"><span class="hero-note-dot"></span><span><strong>Ready</strong><small>for a lighter day</small></span></div>
           <div class="hero-chip"><span aria-hidden="true">✦</span><span><b>One tap</b><br>to make room</span></div>
         </div>
@@ -58,7 +61,7 @@
 
       <section class="section" id="privacy" aria-labelledby="privacy-title">
         <div class="story">
-          <div class="story-art"><img src="photos/image_device_report.webp" alt="Illustration of a phone device report"></div>
+          <div class="story-art"><div class="story-device" role="img" aria-label="Illustration of a phone device report"><span class="device-speaker" aria-hidden="true"></span><span class="device-grid" aria-hidden="true"></span><span class="device-home" aria-hidden="true"></span></div></div>
           <div>
             <span class="eyebrow">Private by design</span>
             <h2 id="privacy-title">Your files stay close to home.</h2>
