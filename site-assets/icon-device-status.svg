@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="deviceWash" x1="20" y1="18" x2="77" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0C8"/>
+      <stop offset="1" stop-color="#B7F5E4"/>
+    </linearGradient>
+  </defs>
+  <rect x="23" y="11" width="50" height="75" rx="17" fill="url(#deviceWash)" stroke="#17325F" stroke-width="4"/>
+  <rect x="30" y="25" width="36" height="46" rx="11" fill="#fff" opacity=".82"/>
+  <rect x="38" y="17" width="20" height="4" rx="2" fill="#42D5E8"/>
+  <circle cx="41" cy="45" r="3.4" fill="#17325F"/>
+  <circle cx="55" cy="45" r="3.4" fill="#17325F"/>
+  <path d="M40 55c4 5 12 5 16 0" fill="none" stroke="#098E76" stroke-width="3" stroke-linecap="round"/>
+  <path d="m72 35 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#4169F4" opacity=".82"/>
+  <path d="M37 77h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>
