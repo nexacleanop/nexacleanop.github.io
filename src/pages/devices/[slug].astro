@@ -1,0 +1,14 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getArticlesBySection } from '../../data/articles';
+
+export function getStaticPaths() {
+  return getArticlesBySection('devices').map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+<ArticleLayout article={article} />

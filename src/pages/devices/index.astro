@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../../config/site';
+import { getArticlesBySection } from '../../data/articles';
+
+const items = getArticlesBySection('devices');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Android Device Storage Guides | NexaClean',
+  description: 'Brand-specific Android storage cleanup guides for Samsung Galaxy, Xiaomi/Redmi/POCO, Google Pixel, OPPO/realme/OnePlus, and Motorola.',
+  url: absoluteUrl('/devices/'),
+};
+---
+<BaseLayout
+  title={`Android Device Cleanup Guides | ${SITE.name}`}
+  description="Brand-specific Android storage cleanup guides for Samsung Galaxy, Xiaomi/Redmi/POCO, Google Pixel, OPPO/realme/OnePlus, and Motorola."
+  canonicalPath="/devices/"
+  jsonLd={jsonLd}
+  playHeaderTag="devices_hub_header"
+>
+  <main class="hub-main">
+    <div class="hub-hero">
+      <span class="eyebrow">By Android Brand</span>
+      <h1>Storage cleanup guides tailored to your phone brand.</h1>
+      <p>Every Android skin hides Recycle Bins and storage menus in a slightly different place. Pick your device for exact steps.</p>
+    </div>
+
+    <div class="guide-grid">
+      {items.map((item) => (
+        <a class="guide-card" href={`/devices/${item.slug}/`}>
+          <div>
+            <span class="guide-badge">{item.badge}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+          <span class="guide-card-link">Read device guide →</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

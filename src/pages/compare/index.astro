@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../../config/site';
+import { getArticlesBySection } from '../../data/articles';
+
+const items = getArticlesBySection('compare');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Android Cleaner Comparisons & Privacy Checklists | NexaClean',
+  description: 'Compare local on-device Android cleaners vs. cloud upload tools, manual cleanup workflows, and how to pick a safe cleaner app.',
+  url: absoluteUrl('/compare/'),
+};
+---
+<BaseLayout
+  title={`Comparisons & Privacy Checklists | ${SITE.name}`}
+  description="Compare local on-device Android cleaners vs. cloud upload tools, manual cleanup workflows, and how to pick a safe cleaner app."
+  canonicalPath="/compare/"
+  jsonLd={jsonLd}
+  playHeaderTag="compare_hub_header"
+>
+  <main class="hub-main">
+    <div class="hub-hero">
+      <span class="eyebrow">Trust &amp; Comparisons</span>
+      <h1>Local privacy vs. cloud cleaners, explained clearly.</h1>
+      <p>Side-by-side comparisons and safety checklists to help you choose the right Android cleanup workflow.</p>
+    </div>
+
+    <div class="guide-grid">
+      {items.map((item) => (
+        <a class="guide-card" href={`/compare/${item.slug}/`}>
+          <div>
+            <span class="guide-badge">{item.badge}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+          <span class="guide-card-link">Read comparison →</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

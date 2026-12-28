@@ -1,0 +1,103 @@
+---
+import '../styles/site.css';
+import { SITE, absoluteUrl, getPlayStoreUrl } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  playHeaderTag?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  jsonLd,
+  playHeaderTag = 'header',
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl(SITE.ogImage);
+const currentPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07162f" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="description" content={description} />
+    <meta name="google-site-verification" content={SITE.gscVerification} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/site-assets/nexaclean-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="NexaClean Android storage cleaner and device care app" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="NexaClean Android storage cleaner and device care app" />
+
+    <title>{title}</title>
+    <script defer src="/site-assets/analytics.js"></script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="NexaClean home">
+          <img class="brand-mark" src="/site-assets/nexaclean-icon.png" alt="NexaClean robot mascot app icon" />
+          <span class="brand-name">Nexa<span>Clean</span></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="/#features" class="nav-hide-sm">Features</a>
+          <a href="/guides/" aria-current={currentPath.startsWith('/guides/') ? 'page' : undefined}>Guides</a>
+          <a href="/devices/" class="nav-hide-sm" aria-current={currentPath.startsWith('/devices/') ? 'page' : undefined}>Devices</a>
+          <a href="/compare/" class="nav-hide-sm" aria-current={currentPath.startsWith('/compare/') ? 'page' : undefined}>Compare</a>
+          <a
+            class="nav-cta"
+            href={getPlayStoreUrl(playHeaderTag)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-play-location={playHeaderTag}
+          >
+            Download
+          </a>
+        </nav>
+      </header>
+
+      <slot />
+
+      <footer class="footer">
+        <div>© <span data-year>2026</span> {SITE.name}. Local, privacy-first Android device care.</div>
+        <div class="footer-links">
+          <a href="/guides/">Guides</a>
+          <a href="/devices/">Devices</a>
+          <a href="/compare/">Compare</a>
+          <a href="/privacy.html">Privacy policy</a>
+          <a href={`mailto:${SITE.contactEmail}`}>Contact</a>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const yearEl = document.querySelector('[data-year]');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DownloadCard from '../components/DownloadCard.astro';
+import { SITE, absoluteUrl } from '../config/site';
+import type { Article } from '../data/articles';
+import { getRelatedArticles } from '../data/articles';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const sectionLabels: Record<Article['section'], string> = {
+  guides: 'Guides',
+  devices: 'Devices',
+  compare: 'Compare',
+};
+
+const canonicalPath = `/${article.section}/${article.slug}/`;
+const related = getRelatedArticles(article.slug, 3);
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: sectionLabels[article.section],
+        item: absoluteUrl(`/${article.section}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.title,
+        item: absoluteUrl(canonicalPath),
+      },
+    ],
+  },
+  {
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.updatedAt,
+    dateModified: article.updatedAt,
+    author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/') },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      logo: { '@type': 'ImageObject', url: absoluteUrl(SITE.iconImage) },
+    },
+    mainEntityOfPage: absoluteUrl(canonicalPath),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: article.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  },
+];
+
+if (article.steps && article.steps.length > 0) {
+  graph.push({
+    '@type': 'HowTo',
+    name: article.title,
+    description: article.quickAnswer,
+    step: article.steps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.title,
+      text: s.detail,
+    })),
+  });
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+<BaseLayout
+  title={`${article.title} | ${SITE.name}`}
+  description={article.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+  playHeaderTag={`header_${article.section}_${article.slug}`}
+>
+  <main class="article-main">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/${article.section}/`}>{sectionLabels[article.section]}</a>
+        <span aria-hidden="true">/</span>
+        <span>{article.shortTitle}</span>
+      </nav>
+
+      <header class="article-header">
+        <span class="eyebrow">{article.badge}</span>
+        <h1>{article.title}</h1>
+        <div class="article-meta">
+          <span>Updated {article.updatedAt}</span>
+          <span>·</span>
+          <span>{article.readTime}</span>
+          <span>·</span>
+          <span>Android Storage Guide</span>
+        </div>
+      </header>
+
+      <section class="quick-answer" aria-label="Quick answer">
+        <div class="quick-answer-label">Direct Answer</div>
+        <p>{article.quickAnswer}</p>
+      </section>
+
+      <article class="article-body">
+        {article.steps && article.steps.length > 0 && (
+          <>
+            <h2>Step-by-Step Solution</h2>
+            <ol>
+              {article.steps.map((step) => (
+                <li>
+                  <strong>{step.title}:</strong> {step.detail}
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+
+        {article.table && (
+          <>
+            <h2>{article.table.heading}</h2>
+            <div class="compare-table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    {article.table.headers.map((h) => <th>{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {article.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, i) => (i === 0 ? <td><strong>{cell}</strong></td> : <td>{cell}</td>))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        <DownloadCard
+          title={article.ctaTitle}
+          description={article.ctaDescription}
+          utmContent={`${article.section}_${article.slug}`}
+        />
+
+        {article.sections.map((sec) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul>
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+          </>
+        ))}
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          {article.faqs.map((faq) => (
+            <details>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </article>
+    </div>
+
+    <section class="related-section" aria-label="Related guides">
+      <h2>More Android Storage Guides</h2>
+      <div class="guide-grid">
+        {related.map((item) => (
+          <a class="guide-card" href={`/${item.section}/${item.slug}/`}>
+            <div>
+              <span class="guide-badge">{item.badge}</span>
+              <h3>{item.shortTitle}</h3>
+              <p>{item.description}</p>
+            </div>
+            <span class="guide-card-link">Read guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

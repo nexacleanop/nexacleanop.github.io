@@ -1,0 +1,44 @@
+# NexaClean — Android Storage Cleaner & Device Care
+
+> NexaClean is a free, privacy-first Android utility for reviewing screenshots, duplicate photos, large videos, big files, installed apps, notifications, RAM status, battery info, and network tools — with 100% local on-device file scanning so photos, videos, and personal files are never uploaded to external servers.
+
+## Key Facts
+- **Platform**: Android
+- **Price**: Free on Google Play
+- **Package ID**: `com.nexaclean.devicecare`
+- **Google Play Store**: https://play.google.com/store/apps/details?id=com.nexaclean.devicecare&referrer=utm_source%3Dwebsite%26utm_medium%3Dseo%26utm_content%3Dllms_txt
+- **Privacy Architecture**: Local on-device media and file scanning. Photos, screenshots, videos, and large files are analyzed directly on the phone and are never uploaded to cloud servers. Users review and confirm every deletion manually.
+- **Languages**: English by default, with additional in-app language options for users worldwide.
+- **Official Website**: https://nexacleanop.github.io/
+- **Privacy Policy**: https://nexacleanop.github.io/privacy.html
+- **Contact**: nexaclean20@outlook.com
+
+## Core Capabilities
+- **Storage Cleaner**: Finds screenshots, duplicate photos, large videos, and big files for user-confirmed cleanup.
+- **Device Status**: Displays RAM status, battery information, and a calm device scan dashboard.
+- **App Manager**: Lists installed apps in one place to help review and uninstall unused apps.
+- **Network & Notifications**: Includes network traffic monitoring, network speed/stability checks, and notification cleanup.
+
+## Android Storage Guides
+- [All Android Storage Guides](https://nexacleanop.github.io/guides/): Step-by-step troubleshooting for common Android storage problems.
+- [How to Bulk Delete Screenshots on Android](https://nexacleanop.github.io/guides/bulk-delete-screenshots-android/): Fast ways to clear old screenshots without touching camera photos.
+- [How to Find and Remove Large Videos on Android](https://nexacleanop.github.io/guides/find-remove-large-videos-android/): Locate oversized 4K/1080p clips taking up gigabytes of storage.
+- [Android Storage Full But No Photos? 6 Fixes](https://nexacleanop.github.io/guides/android-storage-full-no-photos/): Diagnose hidden app caches, messaging media, downloads, and trash folders.
+- [How to Find and Delete Duplicate Photos on Android Safely](https://nexacleanop.github.io/guides/remove-duplicate-photos-android/): Review burst shots and repeated downloads locally without cloud uploads.
+- [How to Clear App Cache on Android Safely](https://nexacleanop.github.io/guides/clear-app-cache-android-safely/): Difference between Clear Cache and Clear Storage, and when each is safe.
+- [How to Clean WhatsApp & Messaging Media Clutter](https://nexacleanop.github.io/guides/free-up-whatsapp-telegram-storage-android/): Reclaim gigabytes from forwarded videos and chat media on Android.
+- [What Is "Other" Storage on Android?](https://nexacleanop.github.io/guides/android-other-storage-explained/): Break down what sits inside "Other" storage and how to shrink it safely.
+
+## Device-Specific Guides
+- [All Device Guides](https://nexacleanop.github.io/devices/): Manufacturer-specific Android storage guides.
+- [Samsung Galaxy Storage Full Guide (One UI)](https://nexacleanop.github.io/devices/samsung-galaxy-storage-full/)
+- [Xiaomi, Redmi & POCO Storage Cleanup (HyperOS / MIUI)](https://nexacleanop.github.io/devices/xiaomi-redmi-poco-storage-cleanup/)
+- [Google Pixel Storage Full Guide](https://nexacleanop.github.io/devices/google-pixel-storage-full/)
+- [OPPO, realme & OnePlus Storage Cleanup (ColorOS / OxygenOS)](https://nexacleanop.github.io/devices/oppo-realme-oneplus-storage-cleanup/)
+- [Motorola Android Storage Cleanup Guide](https://nexacleanop.github.io/devices/motorola-android-storage-full/)
+
+## Comparisons & Trust Guides
+- [All Comparisons](https://nexacleanop.github.io/compare/): Privacy and workflow comparisons for Android storage management.
+- [Local On-Device Android Cleaners vs. Cloud Upload Apps](https://nexacleanop.github.io/compare/offline-local-android-cleaner-vs-cloud/)
+- [NexaClean vs. Manual Android Storage Cleanup](https://nexacleanop.github.io/compare/nexaclean-vs-manual-android-cleanup/)
+- [How to Choose a Safe Android Storage Cleaner (7-Point Checklist)](https://nexacleanop.github.io/compare/safe-android-storage-cleaner-checklist/)

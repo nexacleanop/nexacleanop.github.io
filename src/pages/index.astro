@@ -1,0 +1,362 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl, getPlayStoreUrl } from '../config/site';
+import { ARTICLES } from '../data/articles';
+
+const featuredGuides = [
+  ARTICLES.find((a) => a.slug === 'bulk-delete-screenshots-android')!,
+  ARTICLES.find((a) => a.slug === 'find-remove-large-videos-android')!,
+  ARTICLES.find((a) => a.slug === 'android-storage-full-no-photos')!,
+  ARTICLES.find((a) => a.slug === 'samsung-galaxy-storage-full')!,
+  ARTICLES.find((a) => a.slug === 'xiaomi-redmi-poco-storage-cleanup')!,
+  ARTICLES.find((a) => a.slug === 'offline-local-android-cleaner-vs-cloud')!,
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      url: absoluteUrl('/'),
+      name: SITE.name,
+      description: 'Privacy-first Android storage cleaner and device care app.',
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'Organization',
+      '@id': absoluteUrl('/#organization'),
+      name: SITE.name,
+      url: absoluteUrl('/'),
+      email: SITE.contactEmail,
+      logo: absoluteUrl(SITE.iconImage),
+    },
+    {
+      '@type': 'MobileApplication',
+      '@id': absoluteUrl('/#application'),
+      name: SITE.name,
+      description:
+        'A free Android storage cleaner and device care utility for reviewing screenshots, duplicate photos, large videos, big files, installed apps, notifications, RAM status, battery info, and network tools. All media and file scanning runs 100% locally on-device without uploading photos or files.',
+      url: absoluteUrl('/'),
+      downloadUrl: getPlayStoreUrl('schema_download'),
+      installUrl: getPlayStoreUrl('schema_install'),
+      image: absoluteUrl(SITE.iconImage),
+      screenshot: [
+        absoluteUrl('/site-assets/nexaclean-dashboard.webp'),
+        absoluteUrl('/site-assets/nexaclean-tools.webp'),
+      ],
+      operatingSystem: 'Android',
+      applicationCategory: 'UtilitiesApplication',
+      inLanguage: ['en'],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      featureList: [
+        '100% local on-device file and media scanning (photos and videos are never uploaded)',
+        'Screenshot and duplicate photo cleaner',
+        'Large video and big file cleaner',
+        'Installed app manager',
+        'RAM status, battery info, and device scan dashboard',
+        'Network traffic, network test, and notification management',
+      ],
+      publisher: { '@id': absoluteUrl('/#organization') },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': absoluteUrl('/#faq'),
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is NexaClean?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'NexaClean is a free Android device care and storage cleaner app. It brings storage, media, app, notification, memory, battery, and network tools together in one calm dashboard.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does NexaClean upload my photos, videos, or personal files?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. NexaClean scans screenshots, duplicate photos, videos, and large files 100% locally on your Android device. Your photos and files are never uploaded to external servers, and nothing is deleted without your confirmation.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What can NexaClean help me review?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'NexaClean includes tools for screenshots, duplicate photos, videos, large files, installed apps, notifications, network traffic, RAM status, device scanning, battery information, and network testing.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where can I download NexaClean?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'NexaClean is available free for Android through its official Google Play listing.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does NexaClean support multiple languages?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'English is the default language. The app also includes additional language options for users in many regions.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+  playHeaderTag="home_header"
+>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">100% On-Device Android Cleaner</span>
+        <h1 id="hero-title">A clearer way to care for your Android phone.</h1>
+        <p class="hero-copy">
+          NexaClean brings practical device care into one focused app. Review screenshots, duplicate photos, large videos, apps, and notifications — scanned 100% locally on your phone so your files never leave your device.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button-primary"
+            href={getPlayStoreUrl('home_hero')}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-play-location="home_hero"
+          >
+            Download on Google Play <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-quiet" href="#features">Explore features</a>
+        </div>
+        <p class="microcopy">
+          Free on Android · Photos &amp; files scanned locally, never uploaded · English + multi-language support
+        </p>
+      </div>
+      <div class="hero-art" aria-label="NexaClean robot mascot illustration">
+        <img
+          class="hero-icon"
+          src="/site-assets/nexaclean-mascot.webp"
+          alt="NexaClean robot mascot holding a cleaning brush"
+        />
+        <div class="hero-note">
+          <span class="hero-note-dot"></span>
+          <span><strong>100% Local</strong><small>photos never uploaded</small></span>
+        </div>
+        <div class="hero-chip">
+          <span aria-hidden="true">✦</span>
+          <span><b>One focused app</b><br />for everyday care</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-heading">
+        <h2 id="features-title">Tools for a cleaner, easier-to-manage phone.</h2>
+        <p>
+          NexaClean helps you find the parts of your device that need attention, then gives you a focused place to review them locally.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <img class="feature-icon" src="/site-assets/icon-storage-cleaner.svg" alt="" aria-hidden="true" />
+          <h3>Storage cleaner</h3>
+          <p>Review screenshots, duplicate photos, videos, and big files locally on-device without uploading your gallery.</p>
+        </article>
+        <article class="feature-card">
+          <img class="feature-icon" src="/site-assets/icon-device-status.svg" alt="" aria-hidden="true" />
+          <h3>Device status</h3>
+          <p>Check RAM status, battery information, and a device scan from one calm, easy-to-read dashboard.</p>
+        </article>
+        <article class="feature-card">
+          <img class="feature-icon" src="/site-assets/icon-app-manager.svg" alt="" aria-hidden="true" />
+          <h3>App manager</h3>
+          <p>See installed apps in one place and start managing the apps you no longer need.</p>
+        </article>
+        <article class="feature-card">
+          <img class="feature-icon" src="/site-assets/icon-network-notifications.svg" alt="" aria-hidden="true" />
+          <h3>Network and notifications</h3>
+          <p>Use network traffic and network test tools, while keeping notification management close at hand.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section screenshots-section" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="section-heading">
+        <h2 id="screenshots-title">See the Android cleaner in action.</h2>
+        <p>
+          Explore the NexaClean dashboard and focused tools for storage, media, apps, notifications, memory, battery, and network checks.
+        </p>
+      </div>
+      <div class="screenshot-grid">
+        <figure class="screenshot-card">
+          <div class="phone-mockup phone-mockup-blue">
+            <span class="phone-speaker" aria-hidden="true"></span>
+            <span class="phone-camera" aria-hidden="true"></span>
+            <span class="phone-side-key phone-side-key-top" aria-hidden="true"></span>
+            <span class="phone-side-key phone-side-key-bottom" aria-hidden="true"></span>
+            <img
+              class="phone-screen"
+              src="/site-assets/nexaclean-dashboard.webp"
+              alt="NexaClean Android storage dashboard with a cleanup action and storage overview"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Start with a clear device overview.</figcaption>
+        </figure>
+        <figure class="screenshot-card">
+          <div class="phone-mockup phone-mockup-mint">
+            <span class="phone-speaker" aria-hidden="true"></span>
+            <span class="phone-camera" aria-hidden="true"></span>
+            <span class="phone-side-key phone-side-key-top" aria-hidden="true"></span>
+            <span class="phone-side-key phone-side-key-bottom" aria-hidden="true"></span>
+            <img
+              class="phone-screen"
+              src="/site-assets/nexaclean-tools.webp"
+              alt="NexaClean Android tools for network traffic, notifications, app management, screenshots, large files, RAM, battery, and network testing"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Choose the cleaner that matches the task.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-labelledby="cleaning-tools-title">
+      <div class="section-heading">
+        <h2 id="cleaning-tools-title">Find the right cleaner for the job.</h2>
+        <p>Different kinds of clutter need different kinds of attention. NexaClean keeps each task clear and recognizable.</p>
+      </div>
+      <div class="tool-list">
+        <div class="tool-row">
+          <span class="tool-number">01</span>
+          <div>
+            <h3>Screenshot and photo cleaner</h3>
+            <p>Review screenshots and duplicate photos locally on your phone without touching your camera memories or uploading images.</p>
+          </div>
+        </div>
+        <div class="tool-row">
+          <span class="tool-number">02</span>
+          <div>
+            <h3>Video and big file cleaner</h3>
+            <p>Locate large videos and other big files when you need to understand where your storage is going.</p>
+          </div>
+        </div>
+        <div class="tool-row">
+          <span class="tool-number">03</span>
+          <div>
+            <h3>Device overview</h3>
+            <p>Open RAM status, battery info, device scan, and network test tools when you want a quick read on your phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-heading">
+        <h2 id="how-title">A simple way to start.</h2>
+        <p>Use the tool that matches the problem in front of you and keep your next action easy to understand.</p>
+      </div>
+      <ol class="steps-list">
+        <li><span>1</span><div><h3>Open NexaClean</h3><p>Start from the main dashboard and see the device care tools in one place.</p></div></li>
+        <li><span>2</span><div><h3>Choose a tool</h3><p>Pick storage, media, app, notification, memory, battery, or network information.</p></div></li>
+        <li><span>3</span><div><h3>Review locally &amp; confirm</h3><p>Everything scans on your device. You stay in control of what stays and what gets removed.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="section-heading">
+        <h2 id="guides-title">Android storage guides &amp; device checklists.</h2>
+        <p>Practical step-by-step answers for full storage, screenshots, large videos, and brand-specific cleanup.</p>
+      </div>
+      <div class="guide-grid">
+        {featuredGuides.map((item) => (
+          <a class="guide-card" href={`/${item.section}/${item.slug}/`}>
+            <div>
+              <span class="guide-badge">{item.badge}</span>
+              <h3>{item.shortTitle}</h3>
+              <p>{item.description}</p>
+            </div>
+            <span class="guide-card-link">Read guide →</span>
+          </a>
+        ))}
+      </div>
+      <div class="hero-actions" style="margin-top: 28px;">
+        <a class="button button-quiet" href="/guides/">All Storage Guides</a>
+        <a class="button button-quiet" href="/devices/">Device Guides</a>
+        <a class="button button-quiet" href="/compare/">Comparisons</a>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <h2 id="faq-title">NexaClean questions, answered.</h2>
+        <p>Quick answers about the Android cleaner, local privacy, and the tools it brings together.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What is NexaClean?</summary>
+          <p>NexaClean is a free Android device care and storage cleaner app. It brings storage, media, app, notification, memory, battery, and network tools together in one place.</p>
+        </details>
+        <details>
+          <summary>Does NexaClean upload my photos, videos, or personal files?</summary>
+          <p>No. All scanning for screenshots, duplicate photos, videos, and large files happens 100% locally on your Android device. Your media never leaves your phone, and nothing is deleted without your confirmation.</p>
+        </details>
+        <details>
+          <summary>What can NexaClean help me review?</summary>
+          <p>NexaClean includes tools for screenshots, duplicate photos, videos, large files, installed apps, notifications, network traffic, RAM status, device scanning, battery information, and network testing.</p>
+        </details>
+        <details>
+          <summary>Where can I download NexaClean?</summary>
+          <p>
+            NexaClean is available free for Android through its{' '}
+            <a
+              href={getPlayStoreUrl('home_faq')}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-play-location="home_faq"
+            >
+              Google Play listing
+            </a>.
+          </p>
+        </details>
+        <details>
+          <summary>Does NexaClean support multiple languages?</summary>
+          <p>English is the default language. The app also includes additional language options for users in many regions.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="story">
+        <div class="story-art">
+          <img
+            class="story-device"
+            src="/site-assets/device-report.webp"
+            alt="Illustration of a NexaClean phone device report"
+          />
+        </div>
+        <div>
+          <span class="eyebrow">Local-first privacy</span>
+          <h2 id="privacy-title">Your photos stay on your phone. Always.</h2>
+          <p>
+            NexaClean scans screenshots, duplicate photos, videos, and large files strictly on-device — never uploading personal media to external servers. Read how we handle diagnostics and app permissions in our full privacy policy.
+          </p>
+          <span class="privacy-note">
+            Read the full <a href="/privacy.html">privacy policy</a>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl } from '../../config/site';
+import { getArticlesBySection } from '../../data/articles';
+
+const items = getArticlesBySection('guides');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Android Storage Guides | NexaClean',
+  description: 'Step-by-step Android storage guides for bulk deleting screenshots, finding large videos, clearing app cache safely, and fixing full storage.',
+  url: absoluteUrl('/guides/'),
+};
+---
+<BaseLayout
+  title={`Android Storage Guides | ${SITE.name}`}
+  description="Step-by-step Android storage guides for bulk deleting screenshots, finding large videos, clearing app cache safely, and fixing full storage."
+  canonicalPath="/guides/"
+  jsonLd={jsonLd}
+  playHeaderTag="guides_hub_header"
+>
+  <main class="hub-main">
+    <div class="hub-hero">
+      <span class="eyebrow">Android Storage Guides</span>
+      <h1>Practical fixes for common Android storage problems.</h1>
+      <p>Direct, step-by-step answers for screenshots, large videos, duplicate photos, messaging clutter, and hidden "Other" storage.</p>
+    </div>
+
+    <div class="guide-grid">
+      {items.map((item) => (
+        <a class="guide-card" href={`/guides/${item.slug}/`}>
+          <div>
+            <span class="guide-badge">{item.badge}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+          <span class="guide-card-link">Read guide →</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

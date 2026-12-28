@@ -1,0 +1,41 @@
+name: GEO & SEO Quality Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  geo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install & Build Astro site
+        run: |
+          npm install
+          npm run build
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install geo-optimizer-skill
+        run: pip install geo-optimizer-skill
+
+      - name: Run GEO Audit against built site
+        run: |
+          npx astro preview --port 4321 &
+          SERVER_PID=$!
+          sleep 3
+          geo audit --url http://localhost:4321/ --min-score 70 || (kill $SERVER_PID; exit 1)
+          kill $SERVER_PID
