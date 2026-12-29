@@ -14,6 +14,13 @@ yarn-error.log*
 .env
 .env.production
 
+# Local claude-seo workspace (nested repo, not part of this site)
+claude-seo/
+
+# Local SEO audit outputs (workspace only, never version-controlled)
+nexacleanop.github.io-audit/
+SEO-AUDIT-*.md
+
 # Editor & OS files
 .idea/
 .vscode/

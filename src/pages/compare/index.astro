@@ -6,10 +6,33 @@ import { getArticlesBySection } from '../../data/articles';
 const items = getArticlesBySection('compare');
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Android Cleaner Comparisons & Privacy Checklists | NexaClean',
-  description: 'Compare local on-device Android cleaners vs. cloud upload tools, manual cleanup workflows, and how to pick a safe cleaner app.',
-  url: absoluteUrl('/compare/'),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      url: absoluteUrl('/'),
+      name: SITE.name,
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': absoluteUrl('/compare/#collection'),
+      name: 'Android Cleaner Comparisons & Privacy Checklists | NexaClean',
+      description: 'Compare local on-device Android cleaners vs. cloud upload tools, manual cleanup workflows, and how to pick a safe cleaner app.',
+      url: absoluteUrl('/compare/'),
+      inLanguage: 'en',
+      isPartOf: { '@id': absoluteUrl('/#website') },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.shortTitle,
+          url: absoluteUrl(`/compare/` + item.slug + '/'),
+        })),
+      },
+    },
+  ],
 };
 ---
 <BaseLayout
@@ -25,6 +48,13 @@ const jsonLd = {
       <h1>Local privacy vs. cloud cleaners, explained clearly.</h1>
       <p>Side-by-side comparisons and safety checklists to help you choose the right Android cleanup workflow.</p>
     </div>
+
+    <section aria-labelledby="compare-intro-title">
+      <h2 id="compare-intro-title">How should you compare Android storage cleaners?</h2>
+      <p>Cleaner apps are easy to download and hard to evaluate, because the important differences are invisible in a store screenshot. Where does scanning actually happen — on your phone, or on a remote server your photos are uploaded to? What data does the app collect besides file names? And who decides what gets deleted: you, after reviewing each file, or an automatic “clean all” button?</p>
+      <p>The comparisons here put those questions side by side. One page contrasts local on-device cleaning with cloud-upload tools across privacy, speed, data usage, and control. Another walks through when Android’s built-in manual cleanup is enough and when a single dashboard genuinely saves time. The third is a seven-point safety checklist you can apply to any cleaner — including this one — by reading its privacy policy against its marketing claims.</p>
+      <p><strong>How to use these guides:</strong> read the comparison that matches your question, then verify any app against the seven-point checklist before installing — especially its privacy policy, permissions, and deletion controls.</p>
+    </section>
 
     <div class="guide-grid">
       {items.map((item) => (

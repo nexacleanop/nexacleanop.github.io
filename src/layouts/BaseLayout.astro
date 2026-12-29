@@ -9,6 +9,8 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
   playHeaderTag?: string;
+  /** Above-the-fold image to preload (hero). */
+  preloadImage?: string;
 }
 
 const {
@@ -18,6 +20,7 @@ const {
   ogType = 'website',
   jsonLd,
   playHeaderTag = 'header',
+  preloadImage,
 } = Astro.props;
 
 const canonicalUrl = absoluteUrl(canonicalPath);
@@ -31,12 +34,13 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07162f" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="description" content={description} />
     <meta name="google-site-verification" content={SITE.gscVerification} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href="/site-assets/nexaclean-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" sizes="48x48" href="/site-assets/nexaclean-icon-48.png" />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {preloadImage && <link rel="preload" href={preloadImage} as="image" type="image/webp" fetchpriority="high" />}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
@@ -62,7 +66,7 @@ const currentPath = Astro.url.pathname;
     <div class="site-shell">
       <header class="site-header">
         <a class="brand" href="/" aria-label="NexaClean home">
-          <img class="brand-mark" src="/site-assets/nexaclean-icon.png" alt="NexaClean robot mascot app icon" />
+          <img class="brand-mark" src="/site-assets/nexaclean-icon-96.webp" width="44" height="44" alt="NexaClean robot mascot app icon" />
           <span class="brand-name">Nexa<span>Clean</span></span>
         </a>
         <nav class="nav" aria-label="Main navigation">
@@ -90,7 +94,8 @@ const currentPath = Astro.url.pathname;
           <a href="/guides/">Guides</a>
           <a href="/devices/">Devices</a>
           <a href="/compare/">Compare</a>
-          <a href="/privacy.html">Privacy policy</a>
+          <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
+          <a href="/privacy/">Privacy policy</a>
           <a href={`mailto:${SITE.contactEmail}`}>Contact</a>
         </div>
       </footer>

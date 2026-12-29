@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout
+  title={`Page Not Found | ${SITE.name}`}
+  description="This page does not exist on the NexaClean website. Browse the Android storage guides, device guides, and comparisons instead."
+  canonicalPath="/404/"
+>
+  <main class="article-main">
+    <div class="article-wrap">
+      <header class="article-header">
+        <span class="eyebrow">404</span>
+        <h1>Page not found</h1>
+        <p>The page you requested does not exist on this website. It may have moved, or the address may contain a typo. Try one of these instead:</p>
+      </header>
+      <article class="article-body">
+        <ul>
+          <li><a href="/guides/">Android storage guides</a> — screenshots, large videos, duplicates, cache, and \u201cOther\u201d storage fixes.</li>
+          <li><a href="/devices/">Device guides</a> — brand-specific cleanup steps for Samsung, Xiaomi/Redmi/POCO, Pixel, OPPO/realme/OnePlus, and Motorola.</li>
+          <li><a href="/compare/">Comparisons &amp; checklists</a> — local versus cloud cleaners and a safe-cleaner checklist.</li>
+          <li><a href="/">NexaClean home page</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

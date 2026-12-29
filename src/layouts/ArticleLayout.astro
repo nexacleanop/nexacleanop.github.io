@@ -33,22 +33,22 @@ const graph: Record<string, unknown>[] = [
       {
         '@type': 'ListItem',
         position: 3,
-        name: article.title,
+        name: article.shortTitle,
         item: absoluteUrl(canonicalPath),
       },
     ],
   },
   {
     '@type': 'Article',
-    headline: article.title,
+    headline: article.headline ?? article.title,
     description: article.description,
-    datePublished: article.updatedAt,
+    image: absoluteUrl(SITE.ogImage),
+    inLanguage: 'en',
+    datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/') },
+    author: { '@id': absoluteUrl('/#organization') },
     publisher: {
-      '@type': 'Organization',
-      name: SITE.name,
-      logo: { '@type': 'ImageObject', url: absoluteUrl(SITE.iconImage) },
+      '@id': absoluteUrl('/#organization'),
     },
     mainEntityOfPage: absoluteUrl(canonicalPath),
   },
@@ -65,7 +65,7 @@ const graph: Record<string, unknown>[] = [
 if (article.steps && article.steps.length > 0) {
   graph.push({
     '@type': 'HowTo',
-    name: article.title,
+    name: article.headline ?? article.title,
     description: article.quickAnswer,
     step: article.steps.map((s, idx) => ({
       '@type': 'HowToStep',
@@ -101,7 +101,7 @@ const jsonLd = {
 
       <header class="article-header">
         <span class="eyebrow">{article.badge}</span>
-        <h1>{article.title}</h1>
+        <h1>{article.headline ?? article.title}</h1>
         <div class="article-meta">
           <span>Updated {article.updatedAt}</span>
           <span>·</span>

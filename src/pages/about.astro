@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, absoluteUrl, getPlayStoreUrl } from '../config/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': absoluteUrl('/#organization'),
+      name: SITE.name,
+      url: absoluteUrl('/'),
+      email: SITE.contactEmail,
+      logo: absoluteUrl(SITE.iconImage),
+      sameAs: SITE.playStoreUrl,
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'androidPackageName',
+        value: SITE.packageId,
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': absoluteUrl('/about/#webpage'),
+      name: 'About NexaClean',
+      url: absoluteUrl('/about/'),
+      description: 'What NexaClean is, how its on-device scanning works, and how to contact the team.',
+      inLanguage: 'en',
+      isPartOf: { '@id': absoluteUrl('/#website') },
+      about: { '@id': absoluteUrl('/#organization') },
+      publisher: { '@id': absoluteUrl('/#organization') },
+    },
+  ],
+};
+---
+<BaseLayout
+  title="About NexaClean — Android Storage Cleaner"
+  description="What NexaClean is: a free Android storage cleaner and device care app with on-device media scanning. Contact, privacy, and download details."
+  canonicalPath="/about/"
+  jsonLd={jsonLd}
+  playHeaderTag="about_header"
+>
+  <main class="article-main">
+    <div class="article-wrap">
+      <header class="article-header">
+        <span class="eyebrow">About</span>
+        <h1>About NexaClean</h1>
+        <p>NexaClean is a free Android storage cleaner and device care app published as <strong>com.nexaclean.devicecare</strong> on Google Play. It brings screenshots, duplicate photos, large videos, big files, installed apps, notifications, RAM status, battery info, and network tools together in one dashboard, so you can review what is taking up space and confirm every removal yourself.</p>
+      </header>
+
+      <article class="article-body">
+        <h2>How scanning and privacy work</h2>
+        <p>Media and file scanning runs on your Android device, and your photos, videos, and files are not uploaded for scanning. Nothing is deleted without your review and confirmation. Separately from your media, the app collects the device, network, and usage data described in our <a href="/privacy/">privacy policy</a>, and may share some of it with third-party service providers who help operate the app. Read the policy for the complete picture before you install.</p>
+
+        <h2>What this website covers</h2>
+        <p>This site is the official home of NexaClean on GitHub Pages. Beyond the app itself, it publishes practical <a href="/guides/">Android storage guides</a>, brand-specific <a href="/devices/">device cleanup guides</a> for Samsung, Xiaomi/RedMI/POCO, Google Pixel, OPPO/realme/OnePlus, and Motorola phones, and <a href="/compare/">comparisons</a> of local versus cloud-based cleanup approaches. The default language of the site and the app is English, with additional in-app language options.</p>
+
+        <h2>Contact and downloads</h2>
+        <ul>
+          <li>Email: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></li>
+          <li>Google Play: <a href={getPlayStoreUrl('about_contact')} target="_blank" rel="noopener noreferrer" data-play-location="about_contact">NexaClean on Google Play</a></li>
+          <li>Privacy policy: <a href="/privacy/">nexacleanop.github.io/privacy/</a></li>
+        </ul>
+        <p>If a page on this website ever disagrees with the privacy policy, treat the policy as the source of truth and let us know at the email above.</p>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

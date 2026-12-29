@@ -4,15 +4,16 @@ export const SITE = {
   url: 'https://nexacleanop.github.io',
   title: 'NexaClean | Android Storage Cleaner and Device Care',
   description:
-    'NexaClean is a free, privacy-first Android storage cleaner and device care app. Review screenshots, duplicate photos, large videos, apps, notifications, RAM, battery, and network status — 100% locally on your device.',
+    'Free Android cleaner for screenshots, duplicates, large videos and apps. Scanning runs on-device; photos are never uploaded. See our privacy policy.',
   packageId: 'com.nexaclean.devicecare',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.nexaclean.devicecare',
   ga4Id: 'G-5MT91JT05X',
   gscVerification: '79eC082Fna1ONRhCv3gIORJSuOQr4bwxY56cy-u87dI',
   contactEmail: 'nexaclean20@outlook.com',
   ogImage: '/site-assets/og-banner.png',
   iconImage: '/site-assets/nexaclean-icon.png',
-  effectivePrivacyDate: '2026-08-23',
-  effectivePrivacyDateLabel: 'August 23, 2026',
+  effectivePrivacyDate: '2026-12-29',
+  effectivePrivacyDateLabel: 'December 29, 2026',
 } as const;
 
 /**

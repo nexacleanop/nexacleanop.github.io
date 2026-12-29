@@ -6,10 +6,33 @@ import { getArticlesBySection } from '../../data/articles';
 const items = getArticlesBySection('guides');
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Android Storage Guides | NexaClean',
-  description: 'Step-by-step Android storage guides for bulk deleting screenshots, finding large videos, clearing app cache safely, and fixing full storage.',
-  url: absoluteUrl('/guides/'),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      url: absoluteUrl('/'),
+      name: SITE.name,
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': absoluteUrl('/guides/#collection'),
+      name: 'Android Storage Guides | NexaClean',
+      description: 'Step-by-step Android storage guides for bulk deleting screenshots, finding large videos, clearing app cache safely, and fixing full storage.',
+      url: absoluteUrl('/guides/'),
+      inLanguage: 'en',
+      isPartOf: { '@id': absoluteUrl('/#website') },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.shortTitle,
+          url: absoluteUrl(`/guides/` + item.slug + '/'),
+        })),
+      },
+    },
+  ],
 };
 ---
 <BaseLayout
@@ -25,6 +48,13 @@ const jsonLd = {
       <h1>Practical fixes for common Android storage problems.</h1>
       <p>Direct, step-by-step answers for screenshots, large videos, duplicate photos, messaging clutter, and hidden "Other" storage.</p>
     </div>
+
+    <section aria-labelledby="guides-intro-title">
+      <h2 id="guides-intro-title">What will you find in the Android storage guides?</h2>
+      <p>Most Android storage problems fall into a few repeating patterns, and each guide here targets one of them. Screenshots quietly accumulate into gigabytes because capturing is instant and reviewing feels optional. Large videos and screen recordings grow even faster, because a single 4K clip can outweigh hundreds of photos. And when the phone says storage is full while the gallery looks nearly empty, the real space is usually hiding in app caches, messaging media, downloads, and trash bins that were never emptied.</p>
+      <p>Every guide starts from the exact menu path on a stock Android phone, then adds the checks people usually miss: the second trash bin, the Downloads folder sorted by size, and the difference between clearing cache and clearing storage. Where a task spans several folders — duplicates across Camera, Downloads, and chat apps, for example — the guide explains how to review grouped results on the device before deleting anything.</p>
+      <p><strong>How to use these guides:</strong> pick the guide that matches your symptom (full storage, screenshots, large videos, duplicates, cache, messaging media, or unexplained “Other” storage), follow its steps in order, and empty Trash at the end so the freed space shows up immediately in Settings > Storage.</p>
+    </section>
 
     <div class="guide-grid">
       {items.map((item) => (

@@ -25,6 +25,8 @@ export interface Article {
   section: 'guides' | 'devices' | 'compare';
   badge: string;
   title: string;
+  headline?: string;
+  publishedAt: string;
   shortTitle: string;
   description: string;
   updatedAt: string;
@@ -46,11 +48,13 @@ export const ARTICLES: Article[] = [
     slug: 'bulk-delete-screenshots-android',
     section: 'guides',
     badge: 'Storage Guide',
-    title: 'How to Bulk Delete Screenshots on Android (Without Deleting Photos)',
+    title: 'Bulk Delete Screenshots on Android',
+    headline: 'How to Bulk Delete Screenshots on Android (Without Deleting Photos)',
     shortTitle: 'Bulk Delete Screenshots',
     description:
       'Step-by-step ways to select and bulk delete old screenshots on Android without touching camera photos, plus how to review them locally.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To bulk delete screenshots on Android without touching your camera roll, open your Gallery or Files app, navigate to Albums or Collections > Screenshots, long-press one screenshot, tap Select all (or drag across rows), and confirm deletion. Remember to empty the Trash/Recycle Bin afterward to reclaim storage immediately. You can also use a local on-device cleaner like NexaClean to isolate screenshots by size and date.',
@@ -98,6 +102,31 @@ export const ARTICLES: Article[] = [
           'Always review items manually rather than trusting any app that auto-deletes images without confirmation.',
         ],
       },
+      {
+        heading: "How to tell a real backlog from a few keepers",
+        paragraphs: [
+            "Most people do not need to delete every screenshot. They need to separate the handful worth keeping — receipts, tickets, addresses, recipes — from the hundreds of one-time captures that were never meant to live on the phone. A quick scroll through the Screenshots folder by month usually makes the split obvious: the keepers are the ones you open twice, and everything else is safe to move to Trash in batches.",
+            "If your screenshots folder holds several thousand items, work in two passes. First, move the keepers into a dedicated album so the Screenshots folder only contains disposable captures. Second, delete by month rather than by endless scrolling, and empty Trash after each pass so the reclaimed space shows up in Settings > Storage right away.",
+        ],
+        bullets: [
+            "Keep screenshots in a separate album (for example “Receipts” or “Documents”) so the Screenshots folder stays temporary.",
+            "Delete by month, not by scrolling thousands of thumbnails.",
+            "Empty the Gallery or Files Trash after each batch and re-check Settings > Storage.",
+        ],
+      },
+      {
+        heading: "A monthly routine that prevents the next pile-up",
+        paragraphs: [
+            "Screenshots accumulate because capturing is one tap and reviewing feels optional. A two-minute monthly sweep is enough to stop the pile: open the Screenshots folder, skim the oldest month, delete what you no longer recognise, and empty Trash. The same pass catches accidental screen recordings hiding in the same folder on many phones.",
+            "If you regularly share screenshots with family or coworkers, save the keeper to the chat or document it belongs to instead of leaving it in the folder. That one habit keeps the Screenshots folder a short review list rather than a second camera roll.",
+        ],
+        bullets: [
+            "Skim the oldest month of screenshots once a month.",
+            "Save keepers where they belong (chat, album, or document) instead of leaving them in Screenshots.",
+            "Check for screen recordings in the same folder while you are there.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -110,7 +139,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Does NexaClean upload my screenshots to the cloud to scan them?',
-        a: 'No. NexaClean scans screenshots 100% locally on your Android device and never uploads your images to external servers.',
+        a: 'No. NexaClean scans screenshots locally on your Android device and never uploads your images to external servers.',
       },
     ],
   },
@@ -118,11 +147,13 @@ export const ARTICLES: Article[] = [
     slug: 'find-remove-large-videos-android',
     section: 'guides',
     badge: 'Storage Guide',
-    title: 'How to Find and Remove Large Videos Taking Up Android Storage',
+    title: 'Find and Remove Large Android Videos',
+    headline: 'How to Find and Remove Large Videos Taking Up Android Storage',
     shortTitle: 'Find & Remove Large Videos',
     description:
       'Locate oversized 4K clips, screen recordings, and messaging videos on Android and safely free up gigabytes of storage.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To find the largest videos on Android, open Settings > Storage > Videos (or Files by Google > Clean > Large files) and sort by size descending. Just 5 to 10 forgotten 4K videos or screen recordings often account for 10 GB or more. For a faster review across camera folders, Downloads, and messaging directories, use NexaClean’s local Video & Big File Cleaner.',
@@ -148,7 +179,7 @@ export const ARTICLES: Article[] = [
           'Clear the Gallery or Files Trash folder so the reclaimed gigabytes show up immediately in Settings > Storage.',
       },
     ],
-    ctaTitle: 'Spot your biggest videos in one tap — 100% locally',
+    ctaTitle: 'Spot your biggest videos in one tap — locally on-device',
     ctaDescription:
       'NexaClean lists large videos and oversized files by size directly on your device so you can keep memories and delete the dead weight.',
     sections: [
@@ -170,6 +201,31 @@ export const ARTICLES: Article[] = [
           'Scan for large files over 100 MB once a month using NexaClean.',
         ],
       },
+      {
+        heading: "Which large videos are usually safe to remove",
+        paragraphs: [
+            "The safest candidates are rarely your camera-roll memories. They are the videos you made for a single purpose and already used: screen recordings of a tutorial you finished, exports you already posted, forwarded clips from group chats, and accidental pocket recordings that start in blackness or a bag. Sorting by size surfaces exactly these files, because real memories you shot at 1080p are usually far smaller than a forgotten 4K recording.",
+            "Duplicate exports deserve a special look. Video editors often save both the raw clip and the rendered export side by side, and messaging apps keep their own compressed copies. Keeping one playable copy and deleting the rest is normally enough to free several gigabytes without losing content.",
+        ],
+        bullets: [
+            "Delete screen recordings after you have finished the task they were made for.",
+            "Keep one copy when an editor saved both the raw clip and the export.",
+            "Check Downloads and messaging media folders, not only the camera roll.",
+        ],
+      },
+      {
+        heading: "Before you delete: verify the copy you keep",
+        paragraphs: [
+            "Sorting by size makes deletion fast, which is exactly why a short verification step matters. Open each large video, confirm it plays through, note its length and subject, and only then decide whether it is a keeper, a duplicate, or clutter. For keepers that matter, copying the file to a computer or external drive first means the phone copy can go without any risk of loss.",
+            "After deleting, empty the Trash in Gallery or Files. Videos in Trash still occupy space, so the storage bar will not move until the bin is emptied — that step is the most common reason a cleanup appears to “not work”.",
+        ],
+        bullets: [
+            "Play each large video once before deciding its fate.",
+            "Copy keepers to a computer or external drive before removing the phone copy.",
+            "Empty Gallery or Files Trash so the space is actually returned.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -190,11 +246,13 @@ export const ARTICLES: Article[] = [
     slug: 'android-storage-full-no-photos',
     section: 'guides',
     badge: 'Troubleshooting',
-    title: 'Android Storage Full But No Photos? 6 Hidden Culprits and Fixes',
+    title: 'Storage Full but No Photos? 6 Fixes',
+    headline: 'Android Storage Full But No Photos? 6 Hidden Culprits and Fixes',
     shortTitle: 'Storage Full But No Photos',
     description:
       'Deleted your photos and your Android phone still says storage is full? Discover the 6 hidden space hogs and how to clear them safely.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '5 min read',
     quickAnswer:
       'When Android storage stays full even with almost no photos, the space is usually occupied by six hidden sources: (1) unemptied Gallery/Files Trash bins, (2) bloated app caches from social and video apps, (3) messaging app media (WhatsApp/Telegram), (4) offline downloads (Spotify, YouTube, Netflix), (5) large APK/PDF files in Downloads, and (6) forgotten unused apps.',
@@ -202,7 +260,7 @@ export const ARTICLES: Article[] = [
       {
         title: 'Empty every Trash / Recycle Bin',
         detail:
-          'Check Google Photos Trash, your phone’s built-in Gallery Recycle Bin, and the Files app Trash. Deleted items still occupy 100% of their storage for up to 30 days until emptied.',
+          'Check Google Photos Trash, your phone’s built-in Gallery Recycle Bin, and the Files app Trash. Deleted items still continue to count toward used storage for up to 30 days until emptied.',
       },
       {
         title: 'Clear cache on heavy social & streaming apps',
@@ -232,7 +290,7 @@ export const ARTICLES: Article[] = [
     ],
     ctaTitle: 'Find what is really filling your Android storage',
     ctaDescription:
-      'NexaClean shows large files, screenshots, duplicate media, and installed apps on one calm dashboard — scanned 100% locally on your phone.',
+      'NexaClean shows large files, screenshots, duplicate media, and installed apps on one calm dashboard — scanned locally on your phone.',
     sections: [
       {
         heading: 'Why deleting photos rarely fixes a full phone by itself',
@@ -247,6 +305,31 @@ export const ARTICLES: Article[] = [
           'Android needs free flash storage for app updates, system caches, and camera buffers. Running below 5% free space causes stuttering, failed Play Store updates, and camera save errors.',
         ],
       },
+      {
+        heading: "Work through the categories in size order",
+        paragraphs: [
+            "When storage is full but photos are not the cause, guessing wastes time. Open Settings > Storage and start with the largest bar, whatever it is. In most cases the order is app caches and data, videos, downloads, or other files — and each of those is faster to trim than deleting personal photos that were never the problem.",
+            "A useful order of attack is: empty every Trash bin first (it is the only step that frees space with zero risk), then clear cache on the two or three heaviest apps, then review Downloads and messaging media, and only then consider uninstalling apps. You will often recover several gigabytes before touching a single photo.",
+        ],
+        bullets: [
+            "Start with the largest category in Settings > Storage, not with photos.",
+            "Empty Trash bins before clearing any app cache.",
+            "Review Downloads and messaging media before uninstalling anything.",
+        ],
+      },
+      {
+        heading: "Why the meter may not move immediately",
+        paragraphs: [
+            "Two things confuse people after a cleanup. First, deleted photos and videos sit in Trash for 30 days and still count as used storage until the bin is emptied. Second, Android recalculates available space in the background, so the bar can lag a minute behind your deletions. If neither helps, restart the phone and check Settings > Storage again.",
+            "Finally, leave breathing room. Android needs free flash storage for updates, camera buffers, and app caches. If free space stays under roughly 5% of the total, updates fail and the camera can stutter — aim to keep at least a few gigabytes free as a permanent cushion.",
+        ],
+        bullets: [
+            "Empty Trash first; its contents still count as used storage.",
+            "Restart the phone if the storage bar has not updated after a minute.",
+            "Keep a few gigabytes free so updates and camera saves keep working.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -267,11 +350,13 @@ export const ARTICLES: Article[] = [
     slug: 'remove-duplicate-photos-android',
     section: 'guides',
     badge: 'Storage Guide',
-    title: 'How to Find and Delete Duplicate Photos on Android Safely',
+    title: 'Delete Duplicate Photos on Android',
+    headline: 'How to Find and Delete Duplicate Photos on Android Safely',
     shortTitle: 'Delete Duplicate Photos',
     description:
       'Find exact duplicate photos, burst shots, and repeated messaging downloads on Android without uploading your gallery to the cloud.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To safely delete duplicate photos on Android, use a local on-device duplicate photo scanner (like NexaClean) or Files by Google’s Clean tab to group identical copies, verify which copy you want to keep before confirming, and empty the Trash afterward. Avoid cloud-based cleaner apps that upload your gallery to remote servers just to detect duplicates.',
@@ -294,7 +379,7 @@ export const ARTICLES: Article[] = [
     ],
     ctaTitle: 'Clean duplicate photos without uploading your gallery',
     ctaDescription:
-      'NexaClean detects duplicate photos 100% locally on your Android device — your personal photos never leave your phone.',
+      'NexaClean detects duplicate photos locally on your Android device — your personal photos never leave your phone.',
     sections: [
       {
         heading: 'Where duplicate photos come from on Android',
@@ -307,6 +392,31 @@ export const ARTICLES: Article[] = [
           'Never grant cloud-upload permissions to a cleaner app just to find duplicates.',
         ],
       },
+      {
+        heading: "Exact duplicates, burst shots, and edited copies are different things",
+        paragraphs: [
+            "Not every look-alike photo is a true duplicate. Exact duplicates are byte-for-byte identical files, usually created by re-downloading an attachment or saving the same image from two apps. Burst shots are near-identical frames taken a fraction of a second apart — similar, but not copies. Edited copies (crops, filters, screenshots of a photo) are new files derived from an original, so deleting them loses the edited version, not the photo itself.",
+            "For exact duplicates, keeping the copy in DCIM/Camera is the safe default because it usually has the full resolution and the original date metadata. For burst shots, open the group and keep the sharpest single frame instead of deleting by guesswork.",
+        ],
+        bullets: [
+            "Keep the DCIM/Camera copy when exact duplicates differ in resolution.",
+            "In burst groups, keep the sharpest frame and remove the rest deliberately.",
+            "Treat edited copies as separate files — deleting one does not delete the original.",
+        ],
+      },
+      {
+        heading: "A safe review habit for grouped duplicates",
+        paragraphs: [
+            "Duplicate grouping is only trustworthy when you review before confirming. Check that each group still has one copy selected to keep, watch for messaging-app compressed versions hiding next to full-resolution originals, and be careful with “select all” in mixed groups. After deleting, empty the Gallery Trash if you want the space back immediately rather than in 30 days.",
+            "One privacy note so the picture stays complete: duplicate and media scanning in NexaClean runs on your device and your photos are not uploaded for scanning. Separate from that, the app collects the device, network, and usage data described in the the NexaClean privacy policy — read it alongside any cleaner you use.",
+        ],
+        bullets: [
+            "Confirm one keeper remains in every duplicate group before deleting.",
+            "Prefer the full-resolution original over compressed messaging copies.",
+            "Empty Trash after deleting if you need the space right away.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -327,11 +437,13 @@ export const ARTICLES: Article[] = [
     slug: 'clear-app-cache-android-safely',
     section: 'guides',
     badge: 'Storage Guide',
-    title: 'How to Clear App Cache on Android Without Losing Login Data',
+    title: 'Clear App Cache on Android Safely',
+    headline: 'How to Clear App Cache on Android Without Losing Login Data',
     shortTitle: 'Clear App Cache Safely',
     description:
       'Learn the exact difference between Clear Cache and Clear Storage on Android, which apps build the biggest caches, and how to clean safely.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To clear app cache on Android without losing logins or saved data, go to Settings > Apps > select a heavy app (such as Chrome, Instagram, TikTok, or YouTube) > Storage & cache > tap Clear cache. Do NOT tap Clear storage / Clear data, as that resets the app and signs you out.',
@@ -366,6 +478,31 @@ export const ARTICLES: Article[] = [
           'Clear Storage / Clear Data: Resets the app to a fresh install. Logs you out and deletes local offline downloads or unsynced drafts.',
         ],
       },
+      {
+        heading: "Which apps rebuild cache fastest after clearing",
+        paragraphs: [
+            "Clearing cache is safe, but it is not permanent savings: the apps you use most will rebuild thumbnails, images, and buffers within days. Browsers, social video apps, and streaming apps are the usual repeat offenders because they preload media aggressively. That is normal behaviour, not a fault — you clear when space runs low or an app misbehaves, not on a daily schedule.",
+            "The first launch after clearing cache may load a little slower while thumbnails rebuild. If an app feels sluggish for more than a day, or shows corrupted images, clearing its cache again (or reinstalling it) is a reasonable next step before considering stronger measures.",
+        ],
+        bullets: [
+            "Expect heavy social, browser, and streaming apps to rebuild cache.",
+            "Judge the result after the app has had a day of normal use.",
+            "Clear cache for space or misbehaviour, not as a daily ritual.",
+        ],
+      },
+      {
+        heading: "When Clear cache is not enough",
+        paragraphs: [
+            "If clearing cache frees little space, the bulk of that app’s footprint is usually user data: offline downloads, saved media, or local databases. That is deliberately not touched by Clear cache, because removing it would delete downloads or sign you out. The safe next steps are inside the app itself — remove offline episodes, delete old downloads, or prune cached media from its own settings.",
+            "For apps you no longer use at all, uninstalling beats clearing: it returns data and cache together. Reserve “Clear storage / Clear data” for the rare case where an app is genuinely broken and re-signing in is acceptable, and always back up anything unsynced first.",
+        ],
+        bullets: [
+            "Remove offline downloads inside the app to reclaim data-sized space.",
+            "Uninstall apps you no longer use instead of repeatedly clearing their cache.",
+            "Use Clear storage only when a reset is intended and data is backed up or synced.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -386,11 +523,13 @@ export const ARTICLES: Article[] = [
     slug: 'free-up-whatsapp-telegram-storage-android',
     section: 'guides',
     badge: 'Storage Guide',
-    title: 'How to Clean WhatsApp & Messaging Media Clutter on Android',
+    title: 'Clean WhatsApp and Telegram Media',
+    headline: 'How to Clean WhatsApp & Messaging Media Clutter on Android',
     shortTitle: 'Clean Messaging Media',
     description:
       'Reclaim gigabytes from forwarded videos, voice notes, and group chat images in WhatsApp and Telegram without deleting chat history.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To free up WhatsApp storage on Android without deleting your messages, open WhatsApp > Settings > Storage and data > Manage storage, then review "Larger than 5 MB" and "Forwarded many times" to delete unwanted videos. In Telegram, go to Settings > Data and Storage > Storage Usage > Clear Cache. Then turn off automatic media download for group chats.',
@@ -418,7 +557,7 @@ export const ARTICLES: Article[] = [
     ],
     ctaTitle: 'Spot oversized chat videos & duplicate photos locally',
     ctaDescription:
-      'NexaClean helps you review large videos, screenshots, and duplicate images directly on your Android phone with zero cloud uploads.',
+      'NexaClean helps you review large videos, screenshots, and duplicate images directly on your Android phone without uploading your media to the cloud.',
     sections: [
       {
         heading: 'Why group chats are the #1 hidden storage drain',
@@ -426,6 +565,31 @@ export const ARTICLES: Article[] = [
           'Active family, work, or hobby group chats regularly receive dozens of videos and high-resolution images every week. By default, many messaging apps download every file straight into internal storage—even if you never tap play.',
         ],
       },
+      {
+        heading: "Clean media without deleting the conversation",
+        paragraphs: [
+            "The key reassurance: Manage storage in WhatsApp removes media files from the phone, not the text conversation. Your chat history stays intact; only the videos, images, and documents you select are deleted locally. In Telegram, cloud chats live on Telegram’s servers, so clearing the local cache frees phone storage while your messages remain available to re-download media from later if needed.",
+            "Start with the biggest buckets WhatsApp itself suggests — “Larger than 5 MB” and “Forwarded many times” — because a handful of forwarded videos usually outweighs thousands of small photos. Tag the groups you actually care about before bulk-deleting anything from family or work chats.",
+        ],
+        bullets: [
+            "Deleting media in Manage storage keeps the text conversation intact.",
+            "Start with files larger than 5 MB and frequently forwarded videos.",
+            "Clear Telegram’s local cache freely; cloud chats are stored server-side.",
+        ],
+      },
+      {
+        heading: "Stop the refill: auto-download settings",
+        paragraphs: [
+            "Cleanup buys space once; settings keep it bought. In WhatsApp, open Settings > Storage and data > Media auto-download and disable video downloads on mobile data, or restrict downloads to Wi-Fi only. In Telegram, the cache size limit under Settings > Data and Storage > Storage Usage stops the cache from growing without bound.",
+            "Do a final pass in Downloads and the messaging media folders, where forwarded files sometimes survive after the chat copy is gone. That is also where a local large-video review earns its keep: one sorted list across folders instead of opening every chat by hand.",
+        ],
+        bullets: [
+            "Turn off automatic video downloads on mobile data in WhatsApp.",
+            "Cap Telegram’s maximum cache size in Storage Usage settings.",
+            "Sweep Downloads and messaging folders for leftover forwarded files.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -446,11 +610,13 @@ export const ARTICLES: Article[] = [
     slug: 'android-other-storage-explained',
     section: 'guides',
     badge: 'Storage Guide',
-    title: 'What Is "Other" Storage on Android and How to Reduce It',
+    title: 'What Is Other Storage on Android?',
+    headline: 'What Is "Other" Storage on Android and How to Reduce It',
     shortTitle: '"Other" Storage Explained',
     description:
       'Understand what sits inside the "Other" or "Documents & other" storage category on Android and how to safely reclaim gigabytes.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'On Android, "Other" (or "Documents & other") storage is a catch-all bucket for files that do not fit into standard Photos, Videos, Audio, or Apps categories—including ZIP archives, APK installers, PDFs, messaging databases, offline map data, cached app files, and unemptied Trash. Reduce it by emptying Trash, clearing Downloads, trimming heavy app caches, and reviewing big files locally.',
@@ -486,6 +652,31 @@ export const ARTICLES: Article[] = [
           'A portion of "Other" or "System" includes essential Android operating system files, app databases, and search indexes. Your goal is not to hit zero—it is to clear out the unnecessary downloads, caches, and oversized files inflating it.',
         ],
       },
+      {
+        heading: "Split “Other” into buckets you can actually act on",
+        paragraphs: [
+            "“Other” feels mysterious because Android groups unlike things together: ZIP archives and APK installers in Downloads, PDFs, offline maps and podcasts, messaging databases, cached app files, and items waiting in Trash. None of those require touching system files to fix. Sorting the Downloads folder by size alone usually explains a large share of the category in under a minute.",
+            "System and essential app data also land in “Other” or “System” and should stay there. You are not aiming for zero — you are removing the user-level clutter (downloads, caches, trash, offline media) that inflated the category far beyond what Android itself needs.",
+        ],
+        bullets: [
+            "Sort Downloads by size before anything else.",
+            "Empty Trash in Gallery and Files; pending deletions count as used space.",
+            "Leave operating-system files alone; target downloads, caches, and offline media.",
+        ],
+      },
+      {
+        heading: "A 15-minute “Other” cleanup pass",
+        paragraphs: [
+            "Work in this order and stop when the bar looks healthy: empty every Trash bin, delete old APKs and ZIPs from Downloads, clear cache on the heaviest browser and social apps, remove unwatched offline downloads, and skim messaging media. Each step is reversible or trivially re-downloadable, which is why this order recovers gigabytes without risking personal content.",
+            "If “Other” is still huge afterwards, open the largest apps under Settings > Apps > sort by size and inspect their storage screens one by one. A single app holding offline maps or years of downloaded episodes is a common final cause.",
+        ],
+        bullets: [
+            "Empty Trash, then Downloads, then app caches — in that order.",
+            "Remove unwatched offline downloads from streaming apps.",
+            "Inspect the largest apps individually if the category stays large.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -510,11 +701,13 @@ export const ARTICLES: Article[] = [
     slug: 'samsung-galaxy-storage-full',
     section: 'devices',
     badge: 'Samsung Galaxy',
-    title: 'Samsung Galaxy Storage Full? Step-by-Step Cleanup Guide (One UI)',
+    title: 'Samsung Galaxy Storage Full: Cleanup',
+    headline: 'Samsung Galaxy Storage Full? Step-by-Step Cleanup Guide (One UI)',
     shortTitle: 'Samsung Galaxy Cleanup',
     description:
       'Free up storage on Samsung Galaxy S, A, and Z series phones running One UI: Recycle Bin, My Files, Device Care, and local big-file cleanup.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To free up storage on a Samsung Galaxy phone (One UI), first empty both the Samsung Gallery Recycle Bin and My Files Trash, then open Settings > Device care > Storage to remove large files and unused apps, and clear cache on heavy apps like TikTok, Instagram, and Chrome. Pair this with NexaClean to review screenshots, duplicate photos, and oversized videos locally.',
@@ -551,6 +744,31 @@ export const ARTICLES: Article[] = [
           'High-resolution 50MP/200MP camera modes and 4K/8K video on Galaxy S series devices also fill storage quickly; reserve those modes for shots you plan to crop or print.',
         ],
       },
+      {
+        heading: "Two trash bins, one phone",
+        paragraphs: [
+            "Samsung phones commonly hold deleted items in two places at once: the Samsung Gallery Recycle Bin and the Trash inside My Files, separate from any Google Photos Trash. Emptying only one of them is the classic reason a Galaxy cleanup “does nothing” — the other bin keeps the gigabytes until its own 30-day clock runs out.",
+            "Make it a habit to empty both bins in the same pass, then check Settings > Device care > Storage. If you also sync with OneDrive or Google Photos, clear those cloud trash folders separately; they do not affect local space but they do affect whether a “deleted” photo quietly comes back.",
+        ],
+        bullets: [
+            "Empty both the Gallery Recycle Bin and My Files Trash in one pass.",
+            "Check Google Photos Trash separately if you use both galleries.",
+            "Re-check Device care > Storage after emptying, not before.",
+        ],
+      },
+      {
+        heading: "One UI settings worth checking once",
+        paragraphs: [
+            "Two Samsung-specific habits inflate storage quietly. Motion Photos attach a short video clip to everyday shots, roughly doubling their size, and high-resolution 50MP/200MP modes plus 4K/8K video create multi-gigabyte files fast. Neither needs to be off permanently — just reserve them for scenes you plan to crop, print, or keep in full quality.",
+            "Screen recordings also bypass the main camera album: look in the Screen recordings folders inside Gallery and My Files, sort by size, and delete finished recordings. Combined with a local review of screenshots and duplicate photos, that pass covers most Galaxy storage problems without touching system files.",
+        ],
+        bullets: [
+            "Turn Motion Photo off for everyday shots; keep it for moments that move.",
+            "Reserve 50MP/200MP and 4K/8K modes for keepsake shots.",
+            "Sort screen-recording folders by size and delete finished captures.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -563,7 +781,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Does NexaClean work on Samsung Galaxy S, A, and Z series phones?',
-        a: 'Yes. NexaClean works across Android phones including Samsung Galaxy devices running One UI, with 100% local on-device file scanning.',
+        a: 'Yes. NexaClean works across Android phones including Samsung Galaxy devices running One UI, with on-device file scanning.',
       },
     ],
   },
@@ -571,11 +789,13 @@ export const ARTICLES: Article[] = [
     slug: 'xiaomi-redmi-poco-storage-cleanup',
     section: 'devices',
     badge: 'Xiaomi · Redmi · POCO',
-    title: 'How to Free Up Storage on Xiaomi, Redmi & POCO (HyperOS / MIUI)',
+    title: 'Xiaomi, Redmi, POCO Storage Cleanup',
+    headline: 'How to Free Up Storage on Xiaomi, Redmi & POCO (HyperOS / MIUI)',
     shortTitle: 'Xiaomi / Redmi / POCO',
     description:
       'Shrink "Other" storage, clear Gallery Trash, and clean large videos & screenshots on Xiaomi, Redmi, and POCO phones running HyperOS or MIUI.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To free up storage on Xiaomi, Redmi, or POCO phones (HyperOS / MIUI), open Gallery > Albums > Trash bin and tap Clear all, then check Settings > About phone > Storage to inspect Apps and Large files, and clear cached media in Telegram/WhatsApp and browsers. For ad-free, local screenshot, duplicate photo, and large video cleanup, use NexaClean.',
@@ -611,6 +831,31 @@ export const ARTICLES: Article[] = [
           'On Xiaomi, Redmi, and POCO phones, cached gallery thumbnails, messaging app media, and leftover app caches are frequently grouped under "Other". Cleaning messaging caches and emptying the Gallery Trash bin usually gives the fastest drop.',
         ],
       },
+      {
+        heading: "Why “Other” grows fast on HyperOS and MIUI",
+        paragraphs: [
+            "On Xiaomi, Redmi, and POCO phones, cached gallery thumbnails, messaging media, and leftover app data are frequently grouped under “Other” or “Apps” rather than labelled clearly. The Gallery Trash bin is the other silent holder: deleted photos and videos sit there for 30 days and keep counting toward used storage until you clear the bin manually.",
+            "That ordering matters for diagnosis. Before uninstalling anything, empty the Gallery Trash, then look at the largest apps under Settings > About phone > Storage. Social apps, games, and shopping apps with big caches explain most sudden jumps.",
+        ],
+        bullets: [
+            "Empty Gallery > Albums > Trash bin before judging the cleanup.",
+            "Check the largest apps by size in About phone > Storage.",
+            "Expect “Other” to include thumbnails and messaging caches.",
+        ],
+      },
+      {
+        heading: "Downloads and MIUI folders worth auditing",
+        paragraphs: [
+            "Open File Manager and sort Downloads by size. Old APK installers are the classic dead weight: once an app is installed, its .apk file in Downloads serves no purpose. ZIP archives, transferred videos, and screen recordings in the MIUI folders follow the same rule — keep the installed app or the archived copy, not both.",
+            "For screenshots and duplicate photos, a local grouped review is faster than scrolling mixed folders on a small screen. Confirm what stays in each group, delete the rest, and empty the Gallery Trash so the space returns immediately.",
+        ],
+        bullets: [
+            "Delete APK installers after the app is installed.",
+            "Sort Downloads by size and remove old archives and recordings.",
+            "Empty the Gallery Trash after bulk deletions.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -623,7 +868,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Does NexaClean upload my files when scanning on Xiaomi phones?',
-        a: 'No. NexaClean scans photos, videos, screenshots, and large files 100% locally on your device.',
+        a: 'No. NexaClean scans photos, videos, screenshots, and large files locally on-device on your device.',
       },
     ],
   },
@@ -631,11 +876,13 @@ export const ARTICLES: Article[] = [
     slug: 'google-pixel-storage-full',
     section: 'devices',
     badge: 'Google Pixel',
-    title: 'Google Pixel Storage Full? How to Reclaim Space Without Losing Photos',
+    title: 'Google Pixel Storage Full: Fixes',
+    headline: 'Google Pixel Storage Full? How to Reclaim Space Without Losing Photos',
     shortTitle: 'Google Pixel Cleanup',
     description:
-      'Clear storage on Google Pixel phones safely: Google Photos Trash, Files app large media, app caches, and 100% local on-device cleanup.',
-    updatedAt: '2026-12-27',
+      'Clear storage on Google Pixel phones safely: Google Photos Trash, Files app large media, app caches, and on-device cleanup.',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To free up storage on a Google Pixel, open Settings > Storage to see which category is largest, empty Google Photos Trash (Collections > Trash > Empty), remove oversized 4K videos and Downloads via Files, and clear cache on heavy apps. If you prefer cleaning screenshots, duplicate photos, and large videos locally without uploading to Google Drive, use NexaClean.',
@@ -643,7 +890,7 @@ export const ARTICLES: Article[] = [
       {
         title: 'Empty Google Photos Trash',
         detail:
-          'Open Google Photos > Collections > Trash > tap the three dots > Empty trash. Pixel stores deleted photos and videos for up to 60 days (if backed up) or 30 days (on-device).',
+          'Open Google Photos > Collections > Trash > tap the three dots > Empty trash. Google Photos keeps deleted items in Trash for 30 days, then permanently deletes them; empty Trash now if you need the space back immediately.',
       },
       {
         title: 'Check Settings > Storage breakdown',
@@ -671,6 +918,31 @@ export const ARTICLES: Article[] = [
           'Using "Free up space" in Google Photos works by uploading photos to your Google Account (which counts toward your 15 GB Google storage limit) before deleting local copies. If your Google cloud storage is already full—or you simply prefer keeping photos off the cloud—local cleanup lets you remove screenshots, duplicates, and oversized clips directly on your phone.',
         ],
       },
+      {
+        heading: "Photos Trash retention, stated plainly",
+        paragraphs: [
+            "Google Photos keeps deleted items in Trash for 30 days and then permanently deletes them, on Pixel as on other phones. Until you empty Trash yourself, those items still count toward the phone’s storage bar — which is why “Empty trash”, not just “Delete”, is the step that returns the space.",
+            "Be precise about what deleting means when backup is on: deleting from Google Photos removes the item from your Google Account as well as the device. If you only want the local copy gone, manage unbacked-up folders locally instead of deleting backed-up photos from the library view.",
+        ],
+        bullets: [
+            "Empty Trash to return space now; otherwise items linger for 30 days.",
+            "Remember backup-on deletes affect the cloud copy too.",
+            "Manage Screenshots, Downloads, and chat folders locally.",
+        ],
+      },
+      {
+        heading: "Folders that Photos backup may miss",
+        paragraphs: [
+            "Pixel phones fill up in places Google Photos does not manage: Screenshots, Downloads, WhatsApp and Telegram media, screen recordings, and app caches. Those folders stay on local storage no matter how tidy the photo library looks, so a cleanup has to look beyond Photos to be effective.",
+            "One Pixel-specific check is worth doing: if RAW+JPEG capture is enabled in Camera settings, every shot saves a large DNG alongside the JPG. Switching everyday shooting back to JPEG (or deleting unneeded RAW copies) can quietly recover several gigabytes on photography-heavy phones.",
+        ],
+        bullets: [
+            "Check Screenshots, Downloads, messaging, and recordings folders directly.",
+            "Review RAW+JPEG settings if you shoot a lot of photos.",
+            "Clear heavy app caches after the media folders are handled.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -683,7 +955,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Does NexaClean require cloud storage to clean my Pixel?',
-        a: 'No. NexaClean works 100% locally on your device and never uploads your photos or videos.',
+        a: 'No. NexaClean works locally on-device on your device and never uploads your photos or videos.',
       },
     ],
   },
@@ -691,11 +963,13 @@ export const ARTICLES: Article[] = [
     slug: 'oppo-realme-oneplus-storage-cleanup',
     section: 'devices',
     badge: 'OPPO · realme · OnePlus',
-    title: 'How to Clean Storage on OPPO, realme & OnePlus (ColorOS / OxygenOS)',
+    title: 'OPPO, realme, OnePlus Storage Cleanup',
+    headline: 'How to Clean Storage on OPPO, realme & OnePlus (ColorOS / OxygenOS)',
     shortTitle: 'OPPO / realme / OnePlus',
     description:
       'Free up space on OPPO, realme, and OnePlus phones running ColorOS or OxygenOS: Recently Deleted, Large Files, app caches, and local review.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To free up storage on OPPO, realme, or OnePlus phones (ColorOS / OxygenOS), open Photos > Albums > Recently Deleted and tap Delete All, then go to Settings > Storage to clear heavy app caches and inspect Videos and Other files. Use NexaClean to quickly review screenshots, duplicate photos, and big videos locally on-device.',
@@ -731,6 +1005,31 @@ export const ARTICLES: Article[] = [
           'ColorOS and OxygenOS share a similar gallery and storage architecture: Recently Deleted holds items for 30 days, and high-bitrate 4K/HDR clips from flagship OnePlus and OPPO cameras can quickly pass 1 GB per video.',
         ],
       },
+      {
+        heading: "Recently Deleted is step one, not the whole job",
+        paragraphs: [
+            "ColorOS and OxygenOS keep deleted photos and videos in Recently Deleted for 30 days, and those items keep occupying storage until you delete them permanently. Tapping Delete All there is the fastest safe win on these phones — but it is only the first pass, because app caches and Downloads usually hold the next-largest share.",
+            "After emptying Recently Deleted, open Settings > Storage and work in size order: Apps first (sort by size, clear cache on social and streaming apps), then Videos and Other files. That sequence mirrors where ColorOS and OxygenOS actually store the bulk of clutter.",
+        ],
+        bullets: [
+            "Delete All in Recently Deleted before judging total storage.",
+            "Then sort apps by size and clear heavy caches.",
+            "Finish with Videos and Other files in Settings > Storage.",
+        ],
+      },
+      {
+        heading: "Large files hiding in My Files",
+        paragraphs: [
+            "Open My Files > Downloads and Videos and sort by size. Flagship OPPO and OnePlus cameras record 4K/HDR clips that can pass 1 GB each, and old APK installers, PDFs, and long screen recordings accumulate in the same folders. Most of these are safe to remove once the organised copy exists.",
+            "For screenshots and duplicate photos, review them in their own groups rather than mixed camera rolls. Keeping the full-resolution original and removing compressed messaging copies is the pattern that frees space without losing quality.",
+        ],
+        bullets: [
+            "Sort My Files by size; large 4K clips surface immediately.",
+            "Remove APK installers once the app is installed.",
+            "Keep full-resolution originals; delete compressed duplicates.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -751,11 +1050,13 @@ export const ARTICLES: Article[] = [
     slug: 'motorola-android-storage-full',
     section: 'devices',
     badge: 'Motorola',
-    title: 'How to Free Up Storage Space on Motorola Android Phones',
+    title: 'Motorola Storage Full: Cleanup Guide',
+    headline: 'How to Free Up Storage Space on Motorola Android Phones',
     shortTitle: 'Motorola Cleanup',
     description:
       'Reclaim storage on Moto G, Moto Edge, and Razr phones: clear Google Photos & Files Trash, trim app caches, and review big videos locally.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'To free up storage on a Motorola phone (Moto G, Edge, or Razr), open Settings > Storage to spot the biggest categories, empty Trash inside both Google Photos and the Files app, clear cache on heavy apps like Chrome and Facebook, and remove old screenshots and large videos locally using NexaClean.',
@@ -783,7 +1084,7 @@ export const ARTICLES: Article[] = [
     ],
     ctaTitle: 'Keep your Motorola phone light and easy to manage',
     ctaDescription:
-      'NexaClean helps you review screenshots, duplicate photos, large videos, apps, RAM, and battery info 100% locally.',
+      'NexaClean helps you review screenshots, duplicate photos, large videos, apps, RAM, and battery info locally on-device.',
     sections: [
       {
         heading: 'Why 64 GB and 128 GB Moto phones fill up faster than expected',
@@ -791,6 +1092,31 @@ export const ARTICLES: Article[] = [
           'Android OS updates and modern apps take more space every year. On 64 GB or 128 GB Motorola phones, keeping screenshots, chat videos, and unused apps trimmed once a month prevents slowdowns and failed system updates.',
         ],
       },
+      {
+        heading: "Small-storage phones need a monthly pass",
+        paragraphs: [
+            "64 GB and 128 GB Moto phones feel the squeeze sooner because the operating system, app updates, and camera defaults all grow year by year while the storage size stays fixed. A short monthly pass — both trash bins, the heaviest app caches, screenshots, and large videos — prevents the “storage full” surprise during an update or a camera moment.",
+            "Start where Moto phones hide deletions: Trash exists in both the Files app and Google Photos. Emptying only one leaves the other holding gigabytes for up to 30 days, which is why Settings > Storage can look unchanged after deleting photos the first time.",
+        ],
+        bullets: [
+            "Empty Trash in both Files and Google Photos every pass.",
+            "Do the pass monthly on 64/128 GB models, not at crisis point.",
+            "Clear caches on Chrome and other heavy apps after media.",
+        ],
+      },
+      {
+        heading: "Use the SD card for media, not as an app workaround",
+        paragraphs: [
+            "Many Moto G models still include a microSD slot, and it remains the easiest relief valve: move archived videos, music, and downloads to the card while keeping internal storage for apps and system updates. Modern Android restricts moving full apps to SD cards, so treat the card as a media shelf rather than an app expansion.",
+            "On-device review helps decide what belongs on the card. Sort large videos and big files by size, copy the keepers across, verify playback from the card, then remove the internal copies and empty Trash.",
+        ],
+        bullets: [
+            "Move media to microSD; keep apps on internal storage.",
+            "Verify copied files play from the card before deleting internal copies.",
+            "Leave several gigabytes free internally for updates.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -815,11 +1141,13 @@ export const ARTICLES: Article[] = [
     slug: 'offline-local-android-cleaner-vs-cloud',
     section: 'compare',
     badge: 'Privacy Comparison',
-    title: 'Local On-Device Android Cleaners vs. Cloud Upload Apps: Privacy & Speed Compared',
+    title: 'Local vs Cloud Android Cleaners',
+    headline: 'Local On-Device Android Cleaners vs. Cloud Upload Apps: Privacy & Speed Compared',
     shortTitle: 'Local vs. Cloud Cleaners',
     description:
-      'Compare 100% local on-device Android storage cleaners (like NexaClean) against cloud-upload photo/storage tools across privacy, speed, and control.',
-    updatedAt: '2026-12-27',
+      'Compare on-device Android storage cleaners (like NexaClean) against cloud-upload photo/storage tools across privacy, speed, and control.',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '5 min read',
     quickAnswer:
       'A local on-device Android cleaner scans screenshots, duplicate photos, and large videos directly on your phone without uploading personal files to remote servers—making it faster, usable offline, and significantly more private. Cloud-upload cleaners move files to remote servers, which consumes mobile data, adds subscription storage limits, and increases privacy exposure.',
@@ -827,7 +1155,7 @@ export const ARTICLES: Article[] = [
       heading: 'Local On-Device Cleaner (NexaClean) vs. Cloud Upload Tools',
       headers: ['Criteria', 'Local On-Device (NexaClean)', 'Cloud Upload / Sync Tools'],
       rows: [
-        ['Where photos & files are scanned', '100% locally on your Android phone', 'Uploaded to external cloud servers'],
+        ['Where photos & files are scanned', 'locally on-device on your Android phone', 'Uploaded to external cloud servers'],
         ['Internet / mobile data needed', 'Not required for scanning files', 'Requires Wi-Fi or mobile data for uploads'],
         ['Cloud storage quota limits', 'None — cleans local clutter directly', 'Often hits 15 GB free cap and pushes paid plans'],
         ['Control over deletions', 'User reviews and confirms every item', 'Risk of confusing synced vs. local deletions'],
@@ -836,7 +1164,7 @@ export const ARTICLES: Article[] = [
     },
     ctaTitle: 'Keep your photos on your phone — clean clutter locally',
     ctaDescription:
-      'NexaClean reviews screenshots, duplicate photos, large videos, and big files 100% locally on your Android device.',
+      'NexaClean reviews screenshots, duplicate photos, large videos, and big files locally on your Android device.',
     sections: [
       {
         heading: 'When to use local cleanup vs. cloud backup',
@@ -845,6 +1173,31 @@ export const ARTICLES: Article[] = [
           'Uploading 5 GB of screenshots and duplicate photos to the cloud just to free phone space wastes your cloud quota and exposes personal receipts or IDs unnecessarily. Clean locally first, then back up only what matters.',
         ],
       },
+      {
+        heading: "Local cleanup and cloud backup solve different problems",
+        paragraphs: [
+            "Cloud backup protects irreplaceable memories against losing the phone. Local cleanup removes digital junk you never intended to keep: old screenshots, accidental duplicates, forwarded chat videos, and stale downloads. Uploading five gigabytes of that junk to a cloud account does not make it valuable — it consumes quota and exposes personal receipts, tickets, and IDs to a server they never needed to visit.",
+            "The practical order is therefore: clean locally first, then back up what remains. Your cloud quota is preserved for the photos and videos that actually matter, and deletion decisions stay tied to the files on the device rather than to sync states you have to interpret.",
+        ],
+        bullets: [
+            "Clean local clutter first; back up what remains afterwards.",
+            "Reserve cloud quota for irreplaceable photos and videos.",
+            "Do not upload screenshots and duplicates merely to free phone space.",
+        ],
+      },
+      {
+        heading: "Read any cleaner’s privacy claims against its policy",
+        paragraphs: [
+            "Two separate questions are often blurred. First: are your photos and files uploaded for scanning? A local cleaner should not need to upload them, and NexaClean’s media and file scanning runs on your device. Second: does the app collect any device, network, or usage data at all? That is answered only by its privacy policy — NexaClean’s own policy describes the device, network, usage, and installed-app data it collects and that it may share some of it with third-party service providers.",
+            "Judge every cleaner the same way: check whether the marketing claims match the policy line by line, whether deletions require your review, and whether the policy is public and specific. “Private” as a slogan is not evidence; a policy that matches behaviour is.",
+        ],
+        bullets: [
+            "Separate “are my photos uploaded?” from “what data is collected?” and check both.",
+            "Compare marketing claims with the privacy policy, word for word.",
+            "Prefer tools that require your review before any deletion.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -865,11 +1218,13 @@ export const ARTICLES: Article[] = [
     slug: 'nexaclean-vs-manual-android-cleanup',
     section: 'compare',
     badge: 'Workflow Comparison',
-    title: 'NexaClean vs. Manual Android Storage Cleanup: Which Fits Your Routine?',
+    title: 'NexaClean vs Manual Cleanup',
+    headline: 'NexaClean vs. Manual Android Storage Cleanup: Which Fits Your Routine?',
     shortTitle: 'NexaClean vs. Manual',
     description:
       'Honest comparison between cleaning Android storage manually through Settings/Files vs. using NexaClean’s unified local dashboard.',
-    updatedAt: '2026-12-27',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '4 min read',
     quickAnswer:
       'Manual Android cleanup using Settings and the Files app works well if you only need to empty Trash or clear one app’s cache occasionally. NexaClean is faster when you want screenshots, duplicate photos, large videos, big files, installed apps, notifications, RAM, battery, and network tools gathered in one focused local dashboard.',
@@ -881,7 +1236,7 @@ export const ARTICLES: Article[] = [
         ['Detect exact duplicate photos', 'Mostly manual scrolling across folders', 'Automatic local duplicate grouping'],
         ['Spot large videos & big files', 'Check Videos, Downloads, & chat folders separately', 'Unified Video & Big File review'],
         ['Check installed apps, RAM, battery & network', 'Jump across 4–5 different Settings menus', 'Single calm dashboard'],
-        ['Local privacy (no media uploads)', 'Local', '100% local on-device scanning'],
+        ['Local privacy (no media uploads)', 'Local', 'on-device scanning'],
       ],
     },
     ctaTitle: 'One calm dashboard instead of five Settings menus',
@@ -894,6 +1249,31 @@ export const ARTICLES: Article[] = [
           'Android’s built-in Settings remain the right place for system-level controls like emptying Gallery Trash or clearing a single app’s cache. NexaClean complements Android by putting everyday clutter review—screenshots, duplicates, big videos, and installed apps—into a single, calm workflow without touching system files.',
         ],
       },
+      {
+        heading: "When manual cleanup is enough",
+        paragraphs: [
+            "Manual cleanup through Settings and Files is the right tool for occasional, surgical tasks: emptying one Trash bin, clearing a single misbehaving app’s cache, or deleting one oversized download. For those jobs, no extra app is needed and Android’s own screens give you full control.",
+            "Manual cleanup gets slow when the task spans categories. Finding every screenshot, duplicate, large video, and forgotten app means opening five or six different menus and scrolling mixed folders — which is why the same clutter survives month after month even on well-kept phones.",
+        ],
+        bullets: [
+            "Use Settings/Files for one-off trash and cache tasks.",
+            "Expect manual cleanup to slow down across many categories.",
+            "Empty Trash in the app where the deletion happened.",
+        ],
+      },
+      {
+        heading: "When one dashboard saves real time",
+        paragraphs: [
+            "A unified local dashboard helps when you want the whole picture in one pass: screenshots grouped separately from camera photos, duplicates grouped for review, large videos and big files sorted by size, and installed apps, RAM, battery, and network status a tap away. The time saved is mostly navigation, not magic — every deletion is still yours to confirm.",
+            "It also complements rather than replaces Android’s built-in tools. Emptying Gallery Trash or clearing one app’s cache belongs in Android’s screens; reviewing everyday clutter categories belongs wherever you can see them grouped fastest. Many people reasonably use both.",
+        ],
+        bullets: [
+            "Use a dashboard when the job spans screenshots, duplicates, videos, and apps.",
+            "Still confirm every deletion yourself; grouping is not auto-deleting.",
+            "Keep using Android’s Trash and cache screens alongside it.",
+        ],
+      },
+
     ],
     faqs: [
       {
@@ -914,19 +1294,21 @@ export const ARTICLES: Article[] = [
     slug: 'safe-android-storage-cleaner-checklist',
     section: 'compare',
     badge: 'Safety Checklist',
-    title: 'How to Choose a Safe Android Storage Cleaner in 2026 (7-Point Privacy Checklist)',
+    title: 'Safe Android Cleaner Checklist',
+    headline: 'How to Choose a Safe Android Storage Cleaner in 2026 (7-Point Privacy Checklist)',
     shortTitle: 'Safe Cleaner Checklist',
     description:
-      '7 clear signs of a trustworthy Android storage cleaner vs. red flags to avoid: local processing, honest claims, transparent privacy policy, and user control.',
-    updatedAt: '2026-12-27',
+      '7 signs of a trustworthy Android storage cleaner vs red flags to avoid: on-device processing, honest claims, a clear privacy policy, and user control.',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     readTime: '5 min read',
     quickAnswer:
-      'A safe Android storage cleaner should: (1) scan photos and files 100% locally without cloud uploads, (2) require manual confirmation before deleting anything, (3) avoid fake scare warnings or exaggerated "10x speed boost" claims, (4) publish a clear, accessible privacy policy, (5) request only permissions tied to visible features, (6) let you review files by category, and (7) distribute through Google Play with Play Protect verification.',
+      'A safe Android storage cleaner should: (1) scan photos and files locally on-device without cloud uploads, (2) require manual confirmation before deleting anything, (3) avoid fake scare warnings or exaggerated "10x speed boost" claims, (4) publish a clear, accessible privacy policy, (5) request only permissions tied to visible features, (6) let you review files by category, and (7) distribute through Google Play with Play Protect verification.',
     table: {
       heading: 'Green Flags vs. Red Flags in Android Cleaner Apps',
       headers: ['Check', 'Trustworthy Cleaner (Green Flag)', 'Avoid (Red Flag)'],
       rows: [
-        ['File scanning', '100% local on-device scanning; no media uploads', 'Uploads gallery or documents to remote servers'],
+        ['File scanning', 'on-device scanning; no media uploads', 'Uploads gallery or documents to remote servers'],
         ['Deletion control', 'Shows exact files so you confirm before deleting', 'Auto-deletes with a vague "Clean All" button'],
         ['Claims & alerts', 'Calm, factual storage and device status', 'Fake virus alarms, flashing red battery warnings'],
         ['Privacy policy', 'Plain-language public policy matching real behavior', 'Missing policy or vague broad data collection'],
@@ -935,7 +1317,7 @@ export const ARTICLES: Article[] = [
     },
     ctaTitle: 'Built around calm, transparent, local-first device care',
     ctaDescription:
-      'NexaClean gives you clear tools for screenshots, duplicates, large videos, apps, and device status — with 100% local scanning and no scare tactics.',
+      'NexaClean gives you clear tools for screenshots, duplicates, large videos, apps, and device status — with on-device scanning and no scare tactics.',
     sections: [
       {
         heading: 'Why calm design matters in utility apps',
@@ -943,6 +1325,31 @@ export const ARTICLES: Article[] = [
           'For years, Android cleaner apps earned a bad reputation by showing fake overheating warnings, claiming to "double RAM", or deleting files without showing what was removed. A good modern utility does the opposite: it shows you real storage facts, lets you inspect files locally, and puts you in charge of every deletion.',
         ],
       },
+      {
+        heading: "How to verify each green flag yourself",
+        paragraphs: [
+            "Start with the privacy policy, not the store description. Open the policy and check whether it names what is collected, why, and whether anything may be shared with third parties — then compare it with the app’s marketing. Claims and policy should tell the same story, as they are intended to on this site’s privacy policy.",
+            "Next, check permissions against features: a storage cleaner needs media access to scan files, and anything beyond that should map to a visible tool you actually use. Finally, install from the official store listing, review files by category before deleting anything, and confirm you can empty the Trash yourself to reclaim space.",
+        ],
+        bullets: [
+            "Read the privacy policy and compare it with the marketing claims.",
+            "Match every permission to a visible feature.",
+            "Test deletion control on a few junk files before trusting bulk cleanup.",
+        ],
+      },
+      {
+        heading: "Red flags that should stop you",
+        paragraphs: [
+            "Walk away from apps that show fake virus or overheating alarms, promise to “double your RAM”, or pressure you with flashing countdowns. Those are advertising patterns, not device facts. The same applies to “one-tap miracle” cleaners that cannot show you exactly which files will be removed.",
+            "Be equally cautious about auto-delete without review, policies that are missing or vague about data sharing, and permission requests unrelated to cleaning (contacts, SMS, call logs). A trustworthy utility is calm, specific, and reviewable — its claims should survive a side-by-side reading with its own privacy policy.",
+        ],
+        bullets: [
+            "Avoid fake alarms, speed-up promises, and countdown pressure.",
+            "Reject auto-delete flows you cannot inspect file by file.",
+            "Treat vague or missing privacy policies as a stop sign.",
+        ],
+      },
+
     ],
     faqs: [
       {

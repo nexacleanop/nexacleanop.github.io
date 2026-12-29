@@ -10,13 +10,16 @@ const jsonLd = {
       '@id': absoluteUrl('/#organization'),
       name: SITE.name,
       url: absoluteUrl('/'),
+      email: SITE.contactEmail,
       logo: absoluteUrl(SITE.iconImage),
+      sameAs: SITE.playStoreUrl,
     },
     {
       '@type': 'WebPage',
-      '@id': absoluteUrl('/privacy.html#webpage'),
+      '@id': absoluteUrl('/privacy/#webpage'),
       name: 'NexaClean Privacy Policy',
-      url: absoluteUrl('/privacy.html'),
+      url: absoluteUrl('/privacy/'),
+      inLanguage: 'en',
       dateModified: SITE.effectivePrivacyDate,
       publisher: { '@id': absoluteUrl('/#organization') },
     },
@@ -24,9 +27,9 @@ const jsonLd = {
 };
 ---
 <BaseLayout
-  title="NexaClean Privacy Policy"
-  description="Read the NexaClean privacy policy, including information about device data, network information, usage data, installed applications, and third-party services."
-  canonicalPath="/privacy.html"
+  title="Privacy Policy — NexaClean Data and On-Device Processing"
+  description="How NexaClean handles data: on-device media scanning, plus the device, network, usage, and installed-app data described in this policy."
+  canonicalPath="/privacy/"
   ogType="article"
   jsonLd={jsonLd}
   playHeaderTag="privacy_header"
@@ -36,11 +39,12 @@ const jsonLd = {
       <span class="eyebrow">NexaClean transparency</span>
       <h1>Privacy Policy</h1>
       <p>How NexaClean handles information when you use the Android app.</p>
-      <p class="policy-updated">Effective date: August 23, 2026</p>
+      <p class="policy-updated">Effective date: {SITE.effectivePrivacyDateLabel} · Questions: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
     </div>
 
     <div class="policy-layout">
       <nav class="policy-nav" aria-label="Privacy policy sections">
+        <a href="#media">Photos &amp; files</a>
         <a href="#information">Information</a>
         <a href="#use">How we use it</a>
         <a href="#sharing">Sharing</a>
@@ -51,6 +55,11 @@ const jsonLd = {
       <article class="policy-content">
         <section>
           <p>Thank you for using NexaClean (referred to as "the App"). We are committed to protecting your privacy and providing transparency regarding how we collect, use, disclose, and safeguard your information. Please read this privacy policy carefully.</p>
+        </section>
+
+        <section id="media">
+          <h2>Photos, Videos, and Files</h2>
+          <p>NexaClean’s storage, media, and file scanning — screenshots, duplicate photos, videos, and large files — runs on your Android device. Your photos, videos, and files are not uploaded to external servers for scanning, and files are only removed after you review and confirm them. This section is about your media; the sections below describe the device, network, usage, and installed-app data the App does collect.</p>
         </section>
 
         <section id="information">
@@ -108,7 +117,7 @@ const jsonLd = {
         <section id="changes">
           <h2>Changes to This Privacy Policy</h2>
           <p>We may update this privacy policy periodically. Any changes will be posted on this page, and we may notify you through in-App notices or other appropriate means if significant changes occur.</p>
-          <p class="policy-updated">Effective date: August 23, 2026</p>
+          <p class="policy-updated">Effective date: {SITE.effectivePrivacyDateLabel} · Questions: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
         </section>
       </article>
     </div>

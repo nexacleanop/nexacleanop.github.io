@@ -9,13 +9,13 @@ interface Props {
 
 const {
   title = 'Review and clean Android storage locally with NexaClean',
-  description = 'Find screenshots, duplicate photos, large videos, and big files in one calm dashboard. Everything is scanned 100% locally on your Android phone — nothing is uploaded.',
+  description = 'Find screenshots, duplicate photos, large videos, and big files in one calm dashboard. Media scanning runs on your device — your photos are not uploaded for scanning.',
   utmContent,
 } = Astro.props;
 ---
 <aside class="download-card" aria-label="Download NexaClean for Android">
   <div class="download-card-copy">
-    <span class="download-trust">● 100% On-Device Scanning · Photos Never Uploaded</span>
+    <span class="download-trust">● On-Device Media Scanning · Photos Not Uploaded for Scanning</span>
     <h3>{title}</h3>
     <p>{description}</p>
   </div>

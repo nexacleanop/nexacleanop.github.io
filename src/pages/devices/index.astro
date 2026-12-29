@@ -6,10 +6,33 @@ import { getArticlesBySection } from '../../data/articles';
 const items = getArticlesBySection('devices');
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Android Device Storage Guides | NexaClean',
-  description: 'Brand-specific Android storage cleanup guides for Samsung Galaxy, Xiaomi/Redmi/POCO, Google Pixel, OPPO/realme/OnePlus, and Motorola.',
-  url: absoluteUrl('/devices/'),
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      url: absoluteUrl('/'),
+      name: SITE.name,
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': absoluteUrl('/devices/#collection'),
+      name: 'Android Device Storage Guides | NexaClean',
+      description: 'Brand-specific Android storage cleanup guides for Samsung Galaxy, Xiaomi/Redmi/POCO, Google Pixel, OPPO/realme/OnePlus, and Motorola.',
+      url: absoluteUrl('/devices/'),
+      inLanguage: 'en',
+      isPartOf: { '@id': absoluteUrl('/#website') },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.shortTitle,
+          url: absoluteUrl(`/devices/` + item.slug + '/'),
+        })),
+      },
+    },
+  ],
 };
 ---
 <BaseLayout
@@ -25,6 +48,13 @@ const jsonLd = {
       <h1>Storage cleanup guides tailored to your phone brand.</h1>
       <p>Every Android skin hides Recycle Bins and storage menus in a slightly different place. Pick your device for exact steps.</p>
     </div>
+
+    <section aria-labelledby="devices-intro-title">
+      <h2 id="devices-intro-title">Why do cleanup steps differ by brand?</h2>
+      <p>Android is one system with many skins, and the differences matter when storage runs out. Samsung phones keep deleted photos in a Gallery Recycle Bin and in My Files Trash at the same time. Xiaomi, Redmi, and POCO phones group cached thumbnails and messaging media under “Other” and bury the trash bin inside Albums. Google Pixel phones lean on Google Photos, whose trash and backup behaviour decides what is actually taking local space.</p>
+      <p>OPPO, realme, and OnePlus share a ColorOS/OxygenOS pattern built around Recently Deleted, while Motorola phones — often with smaller 64 GB or 128 GB storage — hide trash in two apps at once and still offer a microSD slot on many models. Each device guide below gives the exact menu paths for its own skin, in the order that frees the most space with the least risk.</p>
+      <p><strong>How to use these guides:</strong> choose your brand below, then empty that phone’s trash/recycle bin first — on every brand it is the only step that returns gigabytes with zero risk — before clearing caches or reviewing large files.</p>
+    </section>
 
     <div class="guide-grid">
       {items.map((item) => (
