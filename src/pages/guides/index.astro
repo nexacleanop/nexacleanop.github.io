@@ -56,6 +56,13 @@ const jsonLd = {
       <p><strong>How to use these guides:</strong> pick the guide that matches your symptom (full storage, screenshots, large videos, duplicates, cache, messaging media, or unexplained “Other” storage), follow its steps in order, and empty Trash at the end so the freed space shows up immediately in Settings > Storage.</p>
     </section>
 
+    <section aria-labelledby="guides-pick-title">
+      <h2 id="guides-pick-title">Pick by symptom, not by app name</h2>
+      <p>Start from what you can see. If the Screenshots folder is the problem, begin with <a href="/guides/bulk-delete-screenshots-android/">Bulk Delete Screenshots</a>; if a few 4K clips dominate Settings &gt; Storage, go to <a href="/guides/find-remove-large-videos-android/">Find &amp; Remove Large Videos</a> instead of deleting photos. When storage is full but the gallery looks nearly empty, work through <a href="/guides/android-storage-full-no-photos/">Storage Full But No Photos</a> in size order: trash bins first, then heavy app caches, then Downloads and messaging media.</p>
+      <p>Each route has limits worth knowing before you start. <a href="/guides/clear-app-cache-android-safely/">Clear App Cache Safely</a> frees temporary files only \u2014 it will not sign you out, and heavy apps rebuild cache during normal use. <a href="/guides/remove-duplicate-photos-android/">Delete Duplicate Photos</a> groups exact copies for your review; keeping the full-resolution camera original is the safe default when copies differ. For chat clutter, <a href="/guides/free-up-whatsapp-telegram-storage-android/">Clean Messaging Media</a> removes media files without deleting the text conversation, and <a href="/guides/android-other-storage-explained/">\u201cOther\u201d Storage Explained</a> separates essential system data (leave it alone) from downloads, caches, and pending trash you can clear yourself.</p>
+      <p><strong>One trail to follow on every guide:</strong> empty Trash last and re-check Settings &gt; Storage. Google Photos keeps deleted items in Trash for 30 days before permanent deletion, so space does not return until the bin is emptied \u2014 see <a href="https://support.google.com/photos/answer/6128858" target="_blank" rel="noopener noreferrer">Google Photos Help: Delete photos &amp; videos</a> for the official wording. Menu names vary slightly by manufacturer; if a path differs on your phone, follow your brand guide under <a href="/devices/">Device Guides</a>.</p>
+    </section>
+
     <div class="guide-grid">
       {items.map((item) => (
         <a class="guide-card" href={`/guides/${item.slug}/`}>

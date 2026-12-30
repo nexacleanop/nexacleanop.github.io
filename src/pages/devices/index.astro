@@ -56,6 +56,15 @@ const jsonLd = {
       <p><strong>How to use these guides:</strong> choose your brand below, then empty that phone’s trash/recycle bin first — on every brand it is the only step that returns gigabytes with zero risk — before clearing caches or reviewing large files.</p>
     </section>
 
+    <section aria-labelledby="devices-pick-title">
+      <h2 id="devices-pick-title">Pick your brand, then check its two trash locations</h2>
+      <p><strong>Samsung Galaxy (One UI):</strong> start with the Gallery Recycle Bin <em>and</em> My Files Trash \u2014 they are separate, so emptying one leaves the other holding space for up to 30 days. Then use Settings &gt; Device care &gt; Storage. Full steps: <a href="/devices/samsung-galaxy-storage-full/">Samsung Galaxy Cleanup</a>.</p>
+      <p><strong>Xiaomi, Redmi &amp; POCO (HyperOS / MIUI):</strong> clear Gallery &gt; Albums &gt; Trash bin first, then inspect Apps under Settings &gt; About phone &gt; Storage, where thumbnails and messaging caches often sit under \u201cOther\u201d. Full steps: <a href="/devices/xiaomi-redmi-poco-storage-cleanup/">Xiaomi / Redmi / POCO</a>.</p>
+      <p><strong>Google Pixel:</strong> empty Google Photos Trash (Collections &gt; Trash) \u2014 Google keeps deleted items for 30 days before permanent deletion, per <a href="https://support.google.com/photos/answer/6128858" target="_blank" rel="noopener noreferrer">Google Photos Help</a> \u2014 then check Settings &gt; Storage, Screenshots/Downloads folders that Photos backup may miss, and RAW+JPEG copies if enabled. Full steps: <a href="/devices/google-pixel-storage-full/">Google Pixel Cleanup</a>.</p>
+      <p><strong>OPPO, realme &amp; OnePlus (ColorOS / OxygenOS):</strong> Delete All in Photos &gt; Albums &gt; Recently Deleted, then sort apps by size in Settings &gt; Storage. Full steps: <a href="/devices/oppo-realme-oneplus-storage-cleanup/">OPPO / realme / OnePlus</a>. <strong>Motorola:</strong> empty Trash in <em>both</em> Files and Google Photos, and prefer moving media to microSD over trying to move apps. Full steps: <a href="/devices/motorola-android-storage-full/">Motorola Cleanup</a>.</p>
+      <p><strong>Limits that apply on every brand:</strong> menu wording moves between Android versions, so treat a missing path as a signal to check your brand guide\'s notes rather than forcing a step. Clearing cache never removes logins or messages; deleting a backed-up photo in Google Photos removes the cloud copy too. When a brand-specific step conflicts with a generic guide, follow the brand guide.</p>
+    </section>
+
     <div class="guide-grid">
       {items.map((item) => (
         <a class="guide-card" href={`/devices/${item.slug}/`}>

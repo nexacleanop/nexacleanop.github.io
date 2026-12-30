@@ -37,6 +37,7 @@ export interface Article {
   ctaTitle: string;
   ctaDescription: string;
   sections: ArticleSection[];
+  sources?: { label: string; url: string; note?: string }[];
   faqs: ArticleFaq[];
 }
 
@@ -54,7 +55,7 @@ export const ARTICLES: Article[] = [
     description:
       'Step-by-step ways to select and bulk delete old screenshots on Android without touching camera photos, plus how to review them locally.',
     publishedAt: '2026-12-27',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     readTime: '4 min read',
     quickAnswer:
       'To bulk delete screenshots on Android without touching your camera roll, open your Gallery or Files app, navigate to Albums or Collections > Screenshots, long-press one screenshot, tap Select all (or drag across rows), and confirm deletion. Remember to empty the Trash/Recycle Bin afterward to reclaim storage immediately. You can also use a local on-device cleaner like NexaClean to isolate screenshots by size and date.',
@@ -127,6 +128,9 @@ export const ARTICLES: Article[] = [
         ],
       },
 
+    ],
+    sources: [
+      { label: 'Google Photos Help \u2014 Delete photos & videos', url: 'https://support.google.com/photos/answer/6128858', note: 'deleted items stay in Trash for 30 days before permanent deletion' },
     ],
     faqs: [
       {
@@ -252,7 +256,7 @@ export const ARTICLES: Article[] = [
     description:
       'Deleted your photos and your Android phone still says storage is full? Discover the 6 hidden space hogs and how to clear them safely.',
     publishedAt: '2026-12-27',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     readTime: '5 min read',
     quickAnswer:
       'When Android storage stays full even with almost no photos, the space is usually occupied by six hidden sources: (1) unemptied Gallery/Files Trash bins, (2) bloated app caches from social and video apps, (3) messaging app media (WhatsApp/Telegram), (4) offline downloads (Spotify, YouTube, Netflix), (5) large APK/PDF files in Downloads, and (6) forgotten unused apps.',
@@ -330,6 +334,10 @@ export const ARTICLES: Article[] = [
         ],
       },
 
+    ],
+    sources: [
+      { label: 'Google Photos Help \u2014 Delete photos & videos', url: 'https://support.google.com/photos/answer/6128858', note: 'deleted items stay in Trash for 30 days before permanent deletion' },
+      { label: 'Android Help \u2014 Free up storage on your Android device', url: 'https://support.google.com/android/answer/7431795', note: 'Google\'s own storage screens, incl. deleting on-device copies of backed-up photos' },
     ],
     faqs: [
       {
@@ -529,7 +537,7 @@ export const ARTICLES: Article[] = [
     description:
       'Reclaim gigabytes from forwarded videos, voice notes, and group chat images in WhatsApp and Telegram without deleting chat history.',
     publishedAt: '2026-12-27',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     readTime: '4 min read',
     quickAnswer:
       'To free up WhatsApp storage on Android without deleting your messages, open WhatsApp > Settings > Storage and data > Manage storage, then review "Larger than 5 MB" and "Forwarded many times" to delete unwanted videos. In Telegram, go to Settings > Data and Storage > Storage Usage > Clear Cache. Then turn off automatic media download for group chats.',
@@ -590,6 +598,9 @@ export const ARTICLES: Article[] = [
         ],
       },
 
+    ],
+    sources: [
+      { label: 'WhatsApp Help Center \u2014 How to free up storage on WhatsApp', url: 'https://faq.whatsapp.com/android/account-and-profile/how-to-free-up-storage-on-whatsapp?lang=en', note: 'deleting large or frequently forwarded items without deleting chats' },
     ],
     faqs: [
       {
@@ -882,7 +893,7 @@ export const ARTICLES: Article[] = [
     description:
       'Clear storage on Google Pixel phones safely: Google Photos Trash, Files app large media, app caches, and on-device cleanup.',
     publishedAt: '2026-12-27',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     readTime: '4 min read',
     quickAnswer:
       'To free up storage on a Google Pixel, open Settings > Storage to see which category is largest, empty Google Photos Trash (Collections > Trash > Empty), remove oversized 4K videos and Downloads via Files, and clear cache on heavy apps. If you prefer cleaning screenshots, duplicate photos, and large videos locally without uploading to Google Drive, use NexaClean.',
@@ -943,6 +954,9 @@ export const ARTICLES: Article[] = [
         ],
       },
 
+    ],
+    sources: [
+      { label: 'Google Photos Help \u2014 Delete photos & videos', url: 'https://support.google.com/photos/answer/6128858', note: 'deleted items stay in Trash for 30 days before permanent deletion' },
     ],
     faqs: [
       {
@@ -1300,7 +1314,7 @@ export const ARTICLES: Article[] = [
     description:
       '7 signs of a trustworthy Android storage cleaner vs red flags to avoid: on-device processing, honest claims, a clear privacy policy, and user control.',
     publishedAt: '2026-12-27',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     readTime: '5 min read',
     quickAnswer:
       'A safe Android storage cleaner should: (1) scan photos and files locally on-device without cloud uploads, (2) require manual confirmation before deleting anything, (3) avoid fake scare warnings or exaggerated "10x speed boost" claims, (4) publish a clear, accessible privacy policy, (5) request only permissions tied to visible features, (6) let you review files by category, and (7) distribute through Google Play with Play Protect verification.',
@@ -1350,6 +1364,9 @@ export const ARTICLES: Article[] = [
         ],
       },
 
+    ],
+    sources: [
+      { label: 'Google Play Help \u2014 Use Google Play Protect', url: 'https://support.google.com/googleplay/answer/2812853', note: 'official distribution and safety verification route for Android apps' },
     ],
     faqs: [
       {

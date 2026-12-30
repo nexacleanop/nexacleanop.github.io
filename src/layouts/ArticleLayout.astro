@@ -103,6 +103,8 @@ const jsonLd = {
         <span class="eyebrow">{article.badge}</span>
         <h1>{article.headline ?? article.title}</h1>
         <div class="article-meta">
+          <span>By {SITE.name}</span>
+          <span>·</span>
           <span>Updated {article.updatedAt}</span>
           <span>·</span>
           <span>{article.readTime}</span>
@@ -169,6 +171,18 @@ const jsonLd = {
             )}
           </>
         ))}
+
+        {article.sources && article.sources.length > 0 && (
+          <>
+            <h2>Official sources for key facts</h2>
+            <p>Vendor documentation behind specific claims in this guide. Everything else on this page is NexaClean\'s own explanation.</p>
+            <ul>
+              {article.sources.map((source) => (
+                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{source.note ? ` \u2014 ${source.note}` : ''}</li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
